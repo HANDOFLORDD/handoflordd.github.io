@@ -54,7 +54,7 @@
         "name": "RustyStreams",
         "operatingSystem": "Windows 10, Windows 11",
         "applicationCategory": "MultimediaApplication",
-        "softwareVersion": "1.0.9",
+        "softwareVersion": "1.0.10",
         "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
         "url": "https://github.com/HANDOFLORDD/rustystreams",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -461,14 +461,14 @@
           <img src="assets/rustystreams-logo.png" alt="RustyStreams icon" />
           <div>
             <div class="mini-name">RustyStreams</div>
-            <div class="mini-tag" style="color:#f97316">Stremio Addon Client · -92% RAM</div>
+            <div class="mini-tag" style="color:#f97316">Stremio Addon Client · ~100–155 MB</div>
           </div>
         </div>
-        <p class="mini-desc">Native Rust + Slint (Skia GL) + lazy libmpv client for Stremio addons. 0.2s startup, zero login wall, 1-click offline Stremio migrator, Anime4K/FSR &amp; OLED UI.</p>
+        <p class="mini-desc">Native Rust + Slint (Skia GL) + lazy libmpv client for Stremio addons. ~100–155 MB during 1080p playback, 17 ms mpv init, zero login, 1-click Stremio migrator &amp; OLED UI.</p>
         <div class="mini-meta">
-          <span id="stars-rustystreams">0.19s Start</span>
-          <span id="dl-rustystreams">~61 MB Idle</span>
-          <span>v1.0.9</span>
+          <span id="stars-rustystreams">~100–155 MB 1080p</span>
+          <span id="dl-rustystreams">17 ms mpv</span>
+          <span>v1.0.10</span>
         </div>
         <div class="mini-foot">
           <a class="btn btn-primary" href="https://github.com/HANDOFLORDD/rustystreams/releases/latest" target="_blank" rel="noopener">Download</a>
@@ -570,12 +570,12 @@
             <h2>RustyStreams</h2>
           </div>
           <p class="app-lead">
-            A 100% native Rust + Slint (Skia OpenGL) + lazy <code>libmpv</code> desktop client for Stremio addons. Boots straight into the app in ~0.2 seconds with zero login walls, zero Electron, and ~92% lower idle RAM.
+            A 100% native Rust + Slint (Skia OpenGL) + lazy <code>libmpv</code> desktop client for Stremio addons. Runs at <strong>~100–155 MB RAM during active 1080p fullscreen playback</strong> (~4–6× less than Stremio) with 17 ms engine init and zero login walls.
           </p>
           <div class="pill-row">
-            <span class="chip">0.19s Warm Startup</span>
-            <span class="chip">~61 MB Idle Working Set</span>
-            <span class="chip">Zero Login / Zero Telemetry</span>
+            <span class="chip">~100–155 MB Active 1080p</span>
+            <span class="chip">~3–15 MB Settled Idle</span>
+            <span class="chip">17 ms libmpv Init</span>
             <span class="chip">Ships Bare (Zero Sources)</span>
           </div>
           <ul class="bullet-list">
@@ -585,7 +585,7 @@
             <li><strong>Zero Zombie Background Servers:</strong> Embedded torrent engine stays completely off for Debrid/HTTP streams and exits cleanly in ~20 ms.</li>
           </ul>
           <div class="action-row">
-            <a class="btn btn-primary" href="https://github.com/HANDOFLORDD/rustystreams/releases/latest" target="_blank" rel="noopener">Download RustyStreams v1.0.9</a>
+            <a class="btn btn-primary" href="https://github.com/HANDOFLORDD/rustystreams/releases/latest" target="_blank" rel="noopener">Download RustyStreams v1.0.10</a>
             <a class="btn btn-ghost" href="https://github.com/HANDOFLORDD/rustystreams" target="_blank" rel="noopener">★ Star on GitHub</a>
             <a class="btn btn-ghost" href="https://rustyard.store/apps/rustystreams/" target="_blank" rel="noopener">Rustyard</a>
           </div>
@@ -628,13 +628,13 @@
           </div>
         </div>
         <div class="bench-box">
-          <h3>Stremio Client Idle Memory</h3>
+          <h3>Active 1080p Playback RAM</h3>
           <div class="b-row">
-            <div class="b-lbl"><span>RustyStreams (Slint + Lazy mpv)</span><span style="color:#f97316">~61 MB</span></div>
-            <div class="b-track"><div class="b-fill" style="width:8%;background:linear-gradient(90deg,#f97316,#ea580c)"></div></div>
+            <div class="b-lbl"><span>RustyStreams (Slint + libmpv)</span><span style="color:#f97316">~100–155 MB</span></div>
+            <div class="b-track"><div class="b-fill" style="width:22%;background:linear-gradient(90deg,#f97316,#ea580c)"></div></div>
           </div>
           <div class="b-row">
-            <div class="b-lbl"><span style="color:var(--muted)">Official Stremio Desktop</span><span style="color:var(--muted)">~814 MB</span></div>
+            <div class="b-lbl"><span style="color:var(--muted)">Official Stremio (+ WebView2)</span><span style="color:var(--muted)">~639 MB</span></div>
             <div class="b-track"><div class="b-fill" style="width:100%;background:rgba(255,255,255,0.22)"></div></div>
           </div>
         </div>
