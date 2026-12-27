@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rusty Windows Suite — RustyNotch, LumenRGB &amp; RustyStreams</title>
+  <meta name="description" content="Three ultra-lightweight, 100% pure-Rust open-source Windows 11 apps replacing gigabytes of Electron &amp; vendor bloat: RustyNotch (1.9 MB Dynamic Island), LumenRGB (~2–5 MB SignalRGB alternative for 708+ devices), and RustyStreams (native Slint + libmpv Stremio client)." />
+  <meta name="keywords" content="RustyNotch, LumenRGB, RustyStreams, Windows 11 Dynamic Island, SignalRGB alternative, iCUE alternative, Stremio native Rust client, pure Rust Windows apps, open source GPL-3.0" />
+  <link rel="canonical" href="https://handoflordd.github.io/" />
+  <link rel="icon" type="image/png" href="assets/rustynotch-logo.png" />
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://handoflordd.github.io/" />
+  <meta property="og:title" content="The Rusty Windows Suite — Pure-Rust, Zero-Bloat Windows 11 Apps" />
+  <meta property="og:description" content="RustyNotch (1.9 MB Dynamic Island), LumenRGB (~2–5 MB SignalRGB alternative · 708+ RGB devices), and RustyStreams (0.2s native Stremio addon client). Free, open-source GPL-3.0, zero telemetry." />
+  <meta property="og:image" content="https://handoflordd.github.io/assets/og-suite.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Rusty Windows Suite — Pure-Rust, Zero-Bloat Windows 11 Apps" />
+  <meta name="twitter:description" content="Replacing gigabytes of Electron, iCUE &amp; Armoury Crate bloat with three tiny pure-Rust native Windows apps. Zero telemetry, GPL-3.0." />
+  <meta name="twitter:image" content="https://handoflordd.github.io/assets/og-suite.png" />
+
+  <!-- Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "RustyNotch",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": "5.0.0",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+        "url": "https://github.com/HANDOFLORDD/rustynotch",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Ultra-lightweight 1.9 MB pure-Rust Direct2D Dynamic Island and desktop notch for Windows 11 with 60-360Hz VSync, WASAPI mixer, quick controls, file shelf, focus timer, and gaming zero-resource mode."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "LumenRGB",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": "2.0.1",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+        "url": "https://github.com/HANDOFLORDD/lumenrgb",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Ultra-lightweight pure-Rust SignalRGB and iCUE alternative for Windows supporting 708+ native USB HID RGB devices and 4 DDR4/DDR5 SMBus RAM families via anti-cheat safe PawnIO at ~2-5 MB tray RAM."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "RustyStreams",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "MultimediaApplication",
+        "softwareVersion": "1.0.9",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+        "url": "https://github.com/HANDOFLORDD/rustystreams",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Zero-login, zero-telemetry native Rust + Slint + libmpv desktop client for Stremio addons featuring 3-4x faster cold startup, ~92% lower idle RAM, Obsidian OLED UI, and 1-click offline Stremio migration."
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #07080b;
+      --bg-elev: #0d1017;
+      --bg-card: rgba(16, 19, 27, 0.86);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hi: rgba(255, 255, 255, 0.16);
+      --text: #f3f5f8;
+      --muted: #98a3b8;
+      --dim: #647087;
+      --copper: #f97316;
+      --copper-soft: rgba(249, 115, 22, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --radius: 20px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
+      background:
+        radial-gradient(900px 540px at 50% -8%, rgba(249, 115, 22, 0.16), transparent 68%),
+        radial-gradient(640px 420px at 88% 36%, rgba(16, 185, 129, 0.09), transparent 66%),
+        radial-gradient(600px 420px at 10% 72%, rgba(234, 88, 12, 0.08), transparent 66%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 8, 11, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max); margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      font-weight: 800; font-size: 16px; letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.75);
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 15px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-hi);
+      font-size: 13px; font-weight: 700; color: var(--text);
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .nav-cta:hover { background: rgba(249, 115, 22, 0.16); border-color: rgba(249, 115, 22, 0.55); transform: translateY(-1px); }
+
+    /* Layout Container */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      text-align: center;
+      position: relative;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 16px; border-radius: 999px;
+      background: var(--copper-soft);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: #fdba74; font-size: 12.5px; font-weight: 750;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      font-weight: 850;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      max-width: 920px;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, #ffffff 10%, #c8d0df 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 45%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 720px; margin: 0 auto 30px;
+      font-size: 18.5px; color: var(--muted); line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      margin-bottom: 38px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 22px; border-radius: 12px;
+      font-size: 14.5px; font-weight: 700; cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(249, 115, 22, 0.34);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(249, 115, 22, 0.48); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28);
+    }
+    .btn-emerald:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(16, 185, 129, 0.42); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: var(--border-hi);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); transform: translateY(-1px); }
+
+    /* Live Suite Stats Strip */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      max-width: 900px; margin: 0 auto;
+    }
+    .stat {
+      padding: 18px 16px; border-radius: 16px;
+      background: var(--bg-card); border: 1px solid var(--border);
+    }
+    .stat-val { font-size: 26px; font-weight: 850; letter-spacing: -0.02em; color: #fff; }
+    .stat-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    /* Quick Cards Grid */
+    .suite-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+      margin: 44px 0 72px;
+    }
+    .mini-card {
+      padding: 24px; border-radius: var(--radius);
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .mini-card:hover { transform: translateY(-4px); border-color: var(--border-hi); box-shadow: 0 22px 50px rgba(0,0,0,0.55); }
+    .mini-top { display: flex; align-items: center; gap: 14px; }
+    .mini-top img { width: 54px; height: 54px; border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.55); }
+    .mini-name { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .mini-tag { font-size: 12px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+    .mini-desc { font-size: 14.5px; color: var(--muted); flex: 1; }
+    .mini-meta { display: flex; gap: 14px; font-size: 13px; color: #cbd5e1; font-weight: 650; }
+    .mini-foot { display: flex; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .mini-foot .btn { flex: 1; padding: 9px 12px; font-size: 13px; }
+
+    /* Detailed App Showcases */
+    .app-section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+    .app-layout {
+      display: grid; grid-template-columns: 1.02fr 1.18fr; gap: 42px; align-items: center;
+    }
+    .app-layout.reverse .app-copy { order: 2; }
+    .app-layout.reverse .app-media { order: 1; }
+    .app-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .app-title-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .app-title-row img { width: 58px; height: 58px; border-radius: 15px; box-shadow: 0 10px 26px rgba(0,0,0,0.55); }
+    .app-section h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 850; letter-spacing: -0.03em; line-height: 1.1; }
+    .app-lead { font-size: 16.5px; color: var(--muted); margin-bottom: 20px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .chip {
+      padding: 6px 12px; border-radius: 9px;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 650; color: #e2e8f0;
+    }
+    .bullet-list { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; }
+    .bullet-list li {
+      padding-left: 20px; position: relative; font-size: 14.5px; color: #c7d1e2;
+    }
+    .bullet-list li::before {
+      content: ''; position: absolute; left: 0; top: 9px;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--copper);
+    }
+    .bullet-list.emerald li::before { background: var(--emerald); }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .shot-frame {
+      border-radius: 18px; overflow: hidden;
+      background: #0a0c12;
+      border: 1px solid var(--border-hi);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.72);
+    }
+    .shot-frame img { display: block; width: 100%; height: auto; }
+    .shot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .shot-sub {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: #0a0c12;
+    }
+    .shot-sub img { display: block; width: 100%; height: auto; }
+
+    /* Benchmark Comparison Section */
+    .bench-section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    .section-head h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 850; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 16px; }
+    .bench-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .bench-box {
+      padding: 24px; border-radius: var(--radius);
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .bench-box h3 { font-size: 18px; font-weight: 800; }
+    .b-row { display: flex; flex-direction: column; gap: 6px; }
+    .b-lbl { display: flex; justify-content: space-between; font-size: 13px; font-weight: 650; }
+    .b-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
+    .b-fill { height: 100%; border-radius: 999px; }
+
+    /* CLI Install Section */
+    .install-box {
+      padding: 32px; border-radius: 22px;
+      background: linear-gradient(150deg, rgba(20, 24, 34, 0.92), rgba(11, 13, 19, 0.96));
+      border: 1px solid var(--border-hi);
+      margin: 20px 0 72px;
+    }
+    .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .code-card {
+      padding: 18px 20px; border-radius: 14px;
+      background: #06070a; border: 1px solid var(--border);
+    }
+    .code-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 12px; font-weight: 750;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+    }
+    .copy-btn {
+      padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border-hi);
+      background: rgba(255,255,255,0.05); color: #fff; font-size: 12px; font-weight: 650;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(249, 115, 22, 0.22); border-color: rgba(249, 115, 22, 0.55); }
+    pre {
+      font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+      font-size: 13px; color: #e2e8f0; overflow-x: auto; line-height: 1.65;
+    }
+
+    /* Engineering Blog Banner */
+    .blog-banner {
+      padding: 34px 36px; border-radius: 22px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(249, 115, 22, 0.32);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      margin-bottom: 72px;
+    }
+    .blog-banner h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .blog-banner p { color: #cbd5e1; font-size: 15px; max-width: 660px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--muted); font-size: 14px;
+    }
+    .foot-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 20px; font-weight: 600; }
+    .foot-links a:hover { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .suite-grid, .bench-grid, .app-layout, .install-grid { grid-template-columns: 1fr; }
+      .app-layout.reverse .app-copy, .app-layout.reverse .app-media { order: initial; }
+      .blog-banner { flex-direction: column; align-items: flex-start; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand"><span class="brand-dot"></span>THE RUSTY SUITE</a>
+      <nav class="nav-links">
+        <a href="#rustynotch">RustyNotch</a>
+        <a href="#lumenrgb">LumenRGB</a>
+        <a href="#rustystreams">RustyStreams</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="blog/pure-rust-windows-apps.html">Architecture Blog</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/HANDOFLORDD" target="_blank" rel="noopener">
+        ★ GitHub · HANDOFLORDD
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">100% Pure Rust · Zero Electron · Zero Telemetry · GPL-3.0 Forever</div>
+      <h1>Replace Gigabytes of Windows Bloat with <span style="white-space:nowrap">Pure Rust</span></h1>
+      <p>
+        Three obsessively engineered native Windows 10/11 desktop apps built directly on Direct2D, WASAPI, USB HID, PawnIO, and libmpv — zero bundled Chromium browsers, zero monthly subscriptions, zero accounts, and verified GitHub Actions builds.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#rustynotch">Explore the 3 Apps</a>
+        <a class="btn btn-ghost" href="#install">Install via Rustyard / Scoop</a>
+        <a class="btn btn-ghost" href="blog/pure-rust-windows-apps.html">Read the Engineering Deep-Dive →</a>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-val" id="stat-ram-saved">~1.5 GB</div>
+          <div class="stat-lbl">RAM Freed vs. Electron &amp; Vendor Suites</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="stat-stars">708+</div>
+          <div class="stat-lbl" id="stat-stars-lbl">Native USB HID &amp; SMBus RGB Devices</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="stat-downloads">148+</div>
+          <div class="stat-lbl">Verified Release Downloads</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">0 KB</div>
+          <div class="stat-lbl">Telemetry Sent · 100% Offline Core</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-App Overview Cards -->
+    <section class="suite-grid" aria-label="The Rusty Suite Overview">
+      <article class="mini-card">
+        <div class="mini-top">
+          <img src="assets/rustynotch-logo.png" alt="RustyNotch icon" />
+          <div>
+            <div class="mini-name">RustyNotch</div>
+            <div class="mini-tag" style="color:#fb923c">Dynamic Island · 1.9 MB</div>
+          </div>
+        </div>
+        <p class="mini-desc">Pure-Rust Direct2D desktop notch at 60–360Hz with Media Studio, WASAPI per-app mixer, Quick Controls, File Shelf, Focus &amp; Sports. Auto-hides at 0% CPU in games.</p>
+        <div class="mini-meta">
+          <span id="stars-rustynotch">1.9 MB EXE</span>
+          <span id="dl-rustynotch">60–360 Hz</span>
+          <span>v5.0.0 Beta</span>
+        </div>
+        <div class="mini-foot">
+          <a class="btn btn-primary" href="https://github.com/HANDOFLORDD/rustynotch/releases/latest" target="_blank" rel="noopener">Download</a>
+          <a class="btn btn-ghost" href="https://github.com/HANDOFLORDD/rustynotch" target="_blank" rel="noopener">★ Star Repo</a>
+        </div>
+      </article>
+
+      <article class="mini-card">
+        <div class="mini-top">
+          <img src="assets/lumen-logo.png" alt="LumenRGB icon" />
+          <div>
+            <div class="mini-name">LumenRGB</div>
+            <div class="mini-tag" style="color:#34d399">SignalRGB Alternative · ~2–5 MB</div>
+          </div>
+        </div>
+        <p class="mini-desc">Replace Armoury Crate, iCUE, Synapse &amp; SignalRGB with one 2.2 MB Rust binary. 708+ native USB HID models + 4 DDR4/DDR5 RAM families via anti-cheat safe PawnIO.</p>
+        <div class="mini-meta">
+          <span id="stars-lumenrgb">~2–5 MB Tray</span>
+          <span id="dl-lumenrgb">708+ Devices</span>
+          <span>v2.0.1</span>
+        </div>
+        <div class="mini-foot">
+          <a class="btn btn-emerald" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">Download</a>
+          <a class="btn btn-ghost" href="https://github.com/HANDOFLORDD/lumenrgb" target="_blank" rel="noopener">★ Star Repo</a>
+        </div>
+      </article>
+
+      <article class="mini-card">
+        <div class="mini-top">
+          <img src="assets/rustystreams-logo.png" alt="RustyStreams icon" />
+          <div>
+            <div class="mini-name">RustyStreams</div>
+            <div class="mini-tag" style="color:#f97316">Stremio Addon Client · -92% RAM</div>
+          </div>
+        </div>
+        <p class="mini-desc">Native Rust + Slint (Skia GL) + lazy libmpv client for Stremio addons. 0.2s startup, zero login wall, 1-click offline Stremio migrator, Anime4K/FSR &amp; OLED UI.</p>
+        <div class="mini-meta">
+          <span id="stars-rustystreams">0.19s Start</span>
+          <span id="dl-rustystreams">~61 MB Idle</span>
+          <span>v1.0.9</span>
+        </div>
+        <div class="mini-foot">
+          <a class="btn btn-primary" href="https://github.com/HANDOFLORDD/rustystreams/releases/latest" target="_blank" rel="noopener">Download</a>
+          <a class="btn btn-ghost" href="https://github.com/HANDOFLORDD/rustystreams" target="_blank" rel="noopener">★ Star Repo</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- App 1: RustyNotch -->
+    <section id="rustynotch" class="app-section">
+      <div class="app-layout">
+        <div class="app-copy">
+          <div class="app-kicker" style="color:#fb923c">01 · DESKTOP COMMAND HUB</div>
+          <div class="app-title-row">
+            <img src="assets/rustynotch-logo.png" alt="RustyNotch logo" />
+            <h2>RustyNotch</h2>
+          </div>
+          <p class="app-lead">
+            A 1.9 MB pure-Rust Dynamic Island &amp; desktop notch built directly on Windows Direct2D, DirectComposition, and WASAPI — zero Electron, zero invisible hitboxes blocking browser tabs.
+          </p>
+          <div class="pill-row">
+            <span class="chip">1.9 MB Single EXE</span>
+            <span class="chip">~15 MB Private RAM</span>
+            <span class="chip">60–360 Hz Adaptive VSync</span>
+            <span class="chip">0% Gaming CPU</span>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>Split Island Pill:</strong> Crisp clock paired with a 1-click Mic Mute &amp; Caffeine companion wing plus smooth full-pill animated confirmations.</li>
+            <li><strong>Media Studio + Per-App WASAPI Mixer:</strong> Wavy seekbar, synced lyrics, artwork, instant audio output switching, and per-app sliders.</li>
+            <li><strong>Quick Controls, System &amp; File Shelf:</strong> Hardware DDC/CI monitor brightness, Wi-Fi, Bluetooth, Night Light, Dropover-style File Shelf, Clipboard Vault, Focus Timer &amp; live multi-sport scores.</li>
+            <li><strong>Gaming Zero-Resource Mode:</strong> Completely hides and trims RAM the moment any fullscreen or borderless game starts.</li>
+          </ul>
+          <div class="action-row">
+            <a class="btn btn-primary" href="https://github.com/HANDOFLORDD/rustynotch/releases/latest" target="_blank" rel="noopener">Download RustyNotch v5.0</a>
+            <a class="btn btn-ghost" href="https://github.com/HANDOFLORDD/rustynotch" target="_blank" rel="noopener">★ Star on GitHub</a>
+            <a class="btn btn-ghost" href="https://rustyard.store/apps/onyx/" target="_blank" rel="noopener">Rustyard</a>
+          </div>
+        </div>
+        <div class="app-media">
+          <div class="shot-frame">
+            <img src="assets/notch-media.png" alt="RustyNotch Velvet Glass Media Studio" loading="lazy" />
+          </div>
+          <div class="shot-pair">
+            <div class="shot-sub"><img src="assets/notch-controls.png" alt="RustyNotch Quick Controls" loading="lazy" /></div>
+            <div class="shot-sub" style="display:flex;align-items:center;justify-content:center;padding:18px;background:#07080b;"><img src="assets/notch-pill.png" alt="RustyNotch Split Island Pill" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App 2: LumenRGB -->
+    <section id="lumenrgb" class="app-section">
+      <div class="app-layout reverse">
+        <div class="app-copy">
+          <div class="app-kicker" style="color:#34d399">02 · UNIVERSAL PC RGB ENGINE</div>
+          <div class="app-title-row">
+            <img src="assets/lumen-logo.png" alt="LumenRGB logo" />
+            <h2>LumenRGB</h2>
+          </div>
+          <p class="app-lead">
+            Uninstall Armoury Crate, Corsair iCUE, Razer Synapse, MSI Center, and paid SignalRGB subscriptions. LumenRGB syncs your entire PC desk in 60 FPS Oklab color science at ~2–5 MB tray RAM.
+          </p>
+          <div class="pill-row">
+            <span class="chip">~2–5 MB Tray RAM</span>
+            <span class="chip">708+ Native USB HID Models</span>
+            <span class="chip">PawnIO Anti-Cheat Safe</span>
+            <span class="chip">0.0% Static CPU</span>
+          </div>
+          <ul class="bullet-list emerald">
+            <li><strong>708+ Devices Across 21 Brands Out of the Box:</strong> ASUS Aura, MSI Mystic Light, Gigabyte RGB Fusion, ASRock, Corsair, Razer, Logitech G, SteelSeries, Lian Li, NZXT, Wooting, HyperX, Nollie &amp; Windows Dynamic Lighting.</li>
+            <li><strong>4 DDR4/DDR5 SMBus RAM Families (No WinRing0):</strong> ENE Aura, Corsair DRAM, Kingston Fury, and Crucial Ballistix via Microsoft-signed PawnIO — safe for Vanguard, FACEIT, and EAC.</li>
+            <li><strong>24 Scenes &amp; 18 Real-Time 2D Shaders:</strong> Oklab spatial shaders, WASAPI Audio Visualizer, 16×9 Screen Ambilight, GPU Thermal, Per-LED Gamma Calibration &amp; Instant Blackout.</li>
+            <li><strong>100% Offline &amp; Extensible:</strong> Zero accounts, zero outbound telemetry, plus 20-line declarative JSON device plugins &amp; optional OpenRGB SDK v3 Bridge.</li>
+          </ul>
+          <div class="action-row">
+            <a class="btn btn-emerald" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">Download LumenRGB v2.0.1</a>
+            <a class="btn btn-ghost" href="https://github.com/HANDOFLORDD/lumenrgb" target="_blank" rel="noopener">★ Star on GitHub</a>
+            <a class="btn btn-ghost" href="https://rustyard.store/apps/lumenrgb/" target="_blank" rel="noopener">Rustyard</a>
+          </div>
+        </div>
+        <div class="app-media">
+          <div class="shot-frame">
+            <img src="assets/lumen-scenes.png" alt="LumenRGB 24 Oklab Scenes Gallery" loading="lazy" />
+          </div>
+          <div style="margin-top:14px" class="shot-frame">
+            <img src="assets/lumen-studio.png" alt="LumenRGB 2D Spatial Field Studio" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App 3: RustyStreams -->
+    <section id="rustystreams" class="app-section">
+      <div class="app-layout">
+        <div class="app-copy">
+          <div class="app-kicker" style="color:#f97316">03 · NATIVE DESKTOP MEDIA CLIENT</div>
+          <div class="app-title-row">
+            <img src="assets/rustystreams-logo.png" alt="RustyStreams logo" />
+            <h2>RustyStreams</h2>
+          </div>
+          <p class="app-lead">
+            A 100% native Rust + Slint (Skia OpenGL) + lazy <code>libmpv</code> desktop client for Stremio addons. Boots straight into the app in ~0.2 seconds with zero login walls, zero Electron, and ~92% lower idle RAM.
+          </p>
+          <div class="pill-row">
+            <span class="chip">0.19s Warm Startup</span>
+            <span class="chip">~61 MB Idle Working Set</span>
+            <span class="chip">Zero Login / Zero Telemetry</span>
+            <span class="chip">Ships Bare (Zero Sources)</span>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>1-Click Offline Stremio Migration:</strong> Pulls your existing Stremio Desktop addons, library, and resume timestamps locally in read-only mode without ever reading credentials.</li>
+            <li><strong>Cinema-Grade Lazy libmpv:</strong> Hardware decoding with automatic software fallback, Anime4K + AMD FSR upscalers, HDR gamut mapping, Omniphony 3D/Binaural audio, and Smart Skip Intro/Credits.</li>
+            <li><strong>Obsidian Forge &amp; True Zero OLED:</strong> Pure <code>#000000</code> OLED preset, spoiler-safe next-episode thumbnail blur with quick peek, and smart stream ranking.</li>
+            <li><strong>Zero Zombie Background Servers:</strong> Embedded torrent engine stays completely off for Debrid/HTTP streams and exits cleanly in ~20 ms.</li>
+          </ul>
+          <div class="action-row">
+            <a class="btn btn-primary" href="https://github.com/HANDOFLORDD/rustystreams/releases/latest" target="_blank" rel="noopener">Download RustyStreams v1.0.9</a>
+            <a class="btn btn-ghost" href="https://github.com/HANDOFLORDD/rustystreams" target="_blank" rel="noopener">★ Star on GitHub</a>
+            <a class="btn btn-ghost" href="https://rustyard.store/apps/rustystreams/" target="_blank" rel="noopener">Rustyard</a>
+          </div>
+        </div>
+        <div class="app-media">
+          <div class="shot-frame">
+            <img src="assets/rustystreams-hero.png" alt="RustyStreams measured startup and RAM benchmarks" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmarks -->
+    <section id="benchmarks" class="bench-section">
+      <div class="section-head">
+        <h2>Why Pure Rust Matters on Desktop</h2>
+        <p>Measured idle memory and runtime footprint on Windows 11 x64 vs. mainstream Electron &amp; vendor suites.</p>
+      </div>
+      <div class="bench-grid">
+        <div class="bench-box">
+          <h3>Desktop Notch RAM</h3>
+          <div class="b-row">
+            <div class="b-lbl"><span>RustyNotch (Direct2D)</span><span style="color:#fb923c">~15 MB</span></div>
+            <div class="b-track"><div class="b-fill" style="width:4%;background:linear-gradient(90deg,#f97316,#fbbf24)"></div></div>
+          </div>
+          <div class="b-row">
+            <div class="b-lbl"><span style="color:var(--muted)">Electron / WebView2 Notch</span><span style="color:var(--muted)">350–500 MB</span></div>
+            <div class="b-track"><div class="b-fill" style="width:100%;background:rgba(255,255,255,0.22)"></div></div>
+          </div>
+        </div>
+        <div class="bench-box">
+          <h3>PC RGB Controller Tray RAM</h3>
+          <div class="b-row">
+            <div class="b-lbl"><span>LumenRGB (Rust Tray)</span><span style="color:#34d399">~2–5 MB</span></div>
+            <div class="b-track"><div class="b-fill" style="width:1.5%;background:linear-gradient(90deg,#10b981,#06b6d4)"></div></div>
+          </div>
+          <div class="b-row">
+            <div class="b-lbl"><span style="color:var(--muted)">SignalRGB / iCUE / Armoury</span><span style="color:var(--muted)">500–1,200 MB</span></div>
+            <div class="b-track"><div class="b-fill" style="width:100%;background:rgba(255,255,255,0.22)"></div></div>
+          </div>
+        </div>
+        <div class="bench-box">
+          <h3>Stremio Client Idle Memory</h3>
+          <div class="b-row">
+            <div class="b-lbl"><span>RustyStreams (Slint + Lazy mpv)</span><span style="color:#f97316">~61 MB</span></div>
+            <div class="b-track"><div class="b-fill" style="width:8%;background:linear-gradient(90deg,#f97316,#ea580c)"></div></div>
+          </div>
+          <div class="b-row">
+            <div class="b-lbl"><span style="color:var(--muted)">Official Stremio Desktop</span><span style="color:var(--muted)">~814 MB</span></div>
+            <div class="b-track"><div class="b-fill" style="width:100%;background:rgba(255,255,255,0.22)"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLI & Package Manager Installs -->
+    <section id="install" class="install-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+        <div>
+          <h2 style="font-size:26px;font-weight:850;letter-spacing:-0.02em">Install in Seconds</h2>
+          <p style="color:var(--muted);font-size:15px">Verified GitHub Actions provenance + SHA-256 checksums on every release.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-ghost" href="https://rustyard.store/apps/onyx/" target="_blank" rel="noopener">Rustyard: RustyNotch</a>
+          <a class="btn btn-ghost" href="https://rustyard.store/apps/lumenrgb/" target="_blank" rel="noopener">Rustyard: LumenRGB</a>
+          <a class="btn btn-ghost" href="https://rustyard.store/apps/rustystreams/" target="_blank" rel="noopener">Rustyard: RustyStreams</a>
+        </div>
+      </div>
+      <div class="install-grid">
+        <div class="code-card">
+          <div class="code-head">
+            <span>Scoop (Windows PowerShell)</span>
+            <button class="copy-btn" data-copy="scoop bucket add handoflordd https://github.com/HANDOFLORDD/scoop-bucket&#10;scoop install handoflordd/rustynotch handoflordd/lumenrgb handoflordd/rustystreams">Copy</button>
+          </div>
+<pre>scoop bucket add handoflordd https://github.com/HANDOFLORDD/scoop-bucket
+scoop install handoflordd/rustynotch handoflordd/lumenrgb handoflordd/rustystreams</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Build From Source (Cargo)</span>
+            <button class="copy-btn" data-copy="git clone https://github.com/HANDOFLORDD/rustynotch.git &amp;&amp; cd rustynotch &amp;&amp; cargo build --release --locked">Copy</button>
+          </div>
+<pre>git clone https://github.com/HANDOFLORDD/rustynotch.git
+cd rustynotch &amp;&amp; cargo build --release --locked</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Deep-Dive Banner -->
+    <section class="blog-banner">
+      <div>
+        <h3>How We Replaced 1.5 GB of Windows Bloat with Pure Rust</h3>
+        <p>
+          A deep technical walkthrough covering 360Hz Direct2D + DirectComposition click-through hitboxes, anti-cheat-safe PawnIO SMBus RGB RAM control with 0.0% static CPU parking, and lazy libmpv memory hygiene.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="blog/pure-rust-windows-apps.html" style="white-space:nowrap">Read Engineering Post →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div>Built with Rust by <strong>HANDOFLORDD</strong> · Strong Copyleft <strong>GPL-3.0</strong> · Zero Telemetry</div>
+      <div class="foot-links">
+        <a href="https://github.com/HANDOFLORDD/rustynotch" target="_blank" rel="noopener">RustyNotch</a>
+        <a href="https://github.com/HANDOFLORDD/lumenrgb" target="_blank" rel="noopener">LumenRGB</a>
+        <a href="https://github.com/HANDOFLORDD/rustystreams" target="_blank" rel="noopener">RustyStreams</a>
+        <a href="https://github.com/HANDOFLORDD/scoop-bucket" target="_blank" rel="noopener">Scoop Bucket</a>
+        <a href="blog/pure-rust-windows-apps.html">Blog</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.getAttribute('data-copy') || '').then(() => {
+          const prev = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => btn.textContent = prev, 1500);
+        });
+      });
+    });
+
+    // Live GitHub star + release download hydration (zero backend, zero tracking)
+    (async () => {
+      const repos = ['rustynotch', 'lumenrgb', 'rustystreams'];
+      let totalStars = 0;
+      let totalDownloads = 0;
+      try {
+        await Promise.all(repos.map(async (r) => {
+          const [metaRes, relRes] = await Promise.all([
+            fetch(`https://api.github.com/repos/HANDOFLORDD/${r}`),
+            fetch(`https://api.github.com/repos/HANDOFLORDD/${r}/releases?per_page=15`)
+          ]);
+          if (metaRes.ok) {
+            const meta = await metaRes.json();
+            const stars = Number(meta.stargazers_count || 0);
+            totalStars += stars;
+            const el = document.getElementById(`stars-${r}`);
+            if (el && stars >= 10) el.textContent = `★ ${stars.toLocaleString()}`;
+          }
+          if (relRes.ok) {
+            const rels = await relRes.json();
+            let dl = 0;
+            if (Array.isArray(rels)) {
+              for (const rel of rels) {
+                for (const a of (rel.assets || [])) dl += Number(a.download_count || 0);
+              }
+            }
+            totalDownloads += dl;
+            const el = document.getElementById(`dl-${r}`);
+            if (el && dl >= 50) el.textContent = `↓ ${dl.toLocaleString()} dl`;
+          }
+        }));
+        const sEl = document.getElementById('stat-stars');
+        const sLbl = document.getElementById('stat-stars-lbl');
+        const dEl = document.getElementById('stat-downloads');
+        if (sEl && totalStars >= 50) {
+          sEl.textContent = `★ ${totalStars.toLocaleString()}`;
+          if (sLbl) sLbl.textContent = 'Total GitHub Stars';
+        }
+        if (dEl && totalDownloads > 0) dEl.textContent = `${totalDownloads.toLocaleString()}+`;
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
