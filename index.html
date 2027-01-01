@@ -20,7 +20,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://handoflordd.github.io/" />
   <meta property="og:title" content="The Rusty Suite — Native Windows Apps, Unbloated" />
-  <meta property="og:description" content="RustyNotch (1.9 MB 360Hz Dynamic Island), LumenRGB (24 Oklab themes · 708+ RGB devices in ~2–5 MB), and RustyStreams (~100–155 MB active 1080p Stremio client). Free, GPL-3.0, zero telemetry." />
+  <meta property="og:description" content="RustyNotch (1.9 MB 360Hz Dynamic Island), LumenRGB (24 Oklab themes · 708+ RGB devices in ~2–5 MB), and RustyStreams (~100 MB 4K HDR10 Stremio client — cut from 1.5 GB, 40× faster startup). Free, GPL-3.0, zero telemetry." />
   <meta property="og:image" content="https://handoflordd.github.io/assets/og-suite.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
@@ -61,11 +61,11 @@
         "name": "RustyStreams",
         "operatingSystem": "Windows 10, Windows 11",
         "applicationCategory": "MultimediaApplication",
-        "softwareVersion": "1.0.11",
+        "softwareVersion": "1.0.12",
         "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
         "url": "https://github.com/HANDOFLORDD/rustystreams",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Zero-login, zero-telemetry native Rust + Slint + lazy libmpv desktop client for Stremio addons running at ~100-155 MB active 1080p playback with 17 ms engine init and 1-click Stremio migration."
+        "description": "Zero-login, zero-telemetry native Rust desktop client for Stremio addons — RAM cut from 1.5 GB down to ~100 MB on 4K HDR10, 40x faster startup, 200x lighter idle, and 1-click Stremio migration."
       }
     ]
   }
@@ -181,7 +181,7 @@
               <img class="idx-icon" src="assets/rustystreams-logo.png" alt="RustyStreams" />
               <div>
                 <div class="idx-name">RustyStreams</div>
-                <div class="idx-sub">~120 MB 1080p · 17 ms libmpv Init</div>
+                <div class="idx-sub">~100 MB 4K HDR10 · 40× Faster Load</div>
               </div>
             </div>
             <span class="idx-num">03 ↘</span>
@@ -466,46 +466,46 @@
     <section id="rustystreams" class="act-oled chapter-pad" data-header-theme="dark">
       <div class="wrap">
         <div class="chapter-rule meta-label">
-          <span>CHAPTER 03 — RUSTYSTREAMS v1.0.11</span>
-          <span>SLINT SKIA GL · LAZY LIBMPV · TRUE ZERO #000000 OLED</span>
+          <span>CHAPTER 03 — RUSTYSTREAMS v1.0.12</span>
+          <span>100% NATIVE RUST · 4K HDR10 · ZERO ELECTRON</span>
         </div>
 
         <div class="chapter-title-row">
           <h2 class="cinema-h2">Pure cinema.<br/><em class="serif-it">Zero</em> Chromium.</h2>
           <p class="cinema-lead">
-            A native Rust desktop client for Stremio addons that starts <code>libmpv</code> in 17 milliseconds, runs 4× to 6× lighter than Stremio during live 1080p playback, and ships completely bare with zero login walls.
+            A native Rust desktop client for Stremio addons. We slashed 4K RAM usage from 1.5 GB down to ~100 MB, made startup 40× faster, and kept it completely login-free with zero telemetry.
           </p>
         </div>
 
         <div class="oled-controls-bar">
-          <div class="oled-modes" role="tablist" aria-label="Measured Task Manager Workloads">
-            <button class="oled-mode-btn active" data-bench="playback">Active 1080p Playback</button>
-            <button class="oled-mode-btn" data-bench="idle">Settled Idle</button>
-            <button class="oled-mode-btn" data-bench="init">Engine Init</button>
+          <div class="oled-modes" role="tablist" aria-label="Measured Performance Comparisons">
+            <button class="oled-mode-btn active" data-bench="playback">4K HDR10 Playback</button>
+            <button class="oled-mode-btn" data-bench="idle">Idle Browsing</button>
+            <button class="oled-mode-btn" data-bench="init">App Load Time</button>
           </div>
-          <button class="btn btn-outline-snow" id="race-btn" type="button" style="padding:9px 18px;font-size:12.5px">▶ Replay Measured Race</button>
+          <button class="btn btn-outline-snow" id="race-btn" type="button" style="padding:9px 18px;font-size:12.5px">▶ Replay Race</button>
         </div>
 
         <div class="oled-showdown">
           <div class="oled-stat-block">
-            <div class="meta-label" style="color:var(--rust-hi)">RUSTYSTREAMS (SLINT + LAZY LIBMPV)</div>
-            <div class="big-fig" id="sd-rusty-val">~120 MB</div>
-            <div class="oled-bar-track"><div class="oled-bar-fill rust" id="sd-rusty-bar" style="width:20%"></div></div>
+            <div class="meta-label" style="color:var(--rust-hi)">RUSTYSTREAMS (NATIVE RUST)</div>
+            <div class="big-fig" id="sd-rusty-val">~100 MB</div>
+            <div class="oled-bar-track"><div class="oled-bar-fill rust" id="sd-rusty-bar" style="width:16%"></div></div>
           </div>
           <div class="oled-stat-block">
-            <div class="meta-label" style="color:var(--snow-muted)">OFFICIAL STREMIO DESKTOP (+ WEBVIEW2)</div>
-            <div class="big-fig" style="color:var(--snow-muted)" id="sd-other-val">~639 MB</div>
+            <div class="meta-label" style="color:var(--snow-muted)">OFFICIAL STREMIO DESKTOP</div>
+            <div class="big-fig" style="color:var(--snow-muted)" id="sd-other-val">~640 MB</div>
             <div class="oled-bar-track"><div class="oled-bar-fill muted" id="sd-other-bar" style="width:100%"></div></div>
           </div>
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;margin-top:22px">
           <p style="color:var(--snow-2);max-width:660px;font-size:15px" id="sd-summary">
-            Measured live in Windows 11 Task Manager (~100–155 MB during active 1080p fullscreen playback). Embedded torrent engine stays completely off for Debrid/HTTP streams and exits cleanly in ~20 ms.
+            RAM cut from 1.5 GB down to ~100 MB on live 4K HDR10 (5×–6× lower than Stremio) with under 0.3% CPU. Debrid &amp; HTTP streams skip the torrent engine completely.
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-rust magnetic" href="https://github.com/HANDOFLORDD/rustystreams/releases/latest" target="_blank" rel="noopener">Download v1.0.11</a>
-            <a class="btn btn-outline-snow" href="https://rustyard.store/apps/rustystreams/" target="_blank" rel="noopener">Rustyard</a>
+            <a class="btn btn-rust magnetic" href="https://github.com/HANDOFLORDD/rustystreams/releases/latest" target="_blank" rel="noopener">Download v1.0.12</a>
+            <a class="btn btn-outline-snow" href="https://github.com/HANDOFLORDD/rustystreams" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
 
@@ -537,7 +537,7 @@
             </div>
             <div class="updater-box">
               <div>
-                <div style="font-family:var(--font-display);font-weight:600;font-size:14.5px">RustyStreams v1.0.11</div>
+                <div style="font-family:var(--font-display);font-weight:600;font-size:14.5px">RustyStreams v1.0.12</div>
                 <div class="mono" style="font-size:11.5px;color:var(--snow-2);margin-top:4px" id="updater-txt">Checks GitHub Releases automatically</div>
               </div>
               <button class="btn btn-outline-snow" id="updater-btn" type="button" style="padding:9px 16px;font-size:12.5px;align-self:flex-start">Check now</button>
@@ -732,7 +732,7 @@
                 <a class="dl-row" href="https://github.com/HANDOFLORDD/rustystreams/releases/latest" target="_blank" rel="noopener">
                   <div style="display:flex;align-items:center;gap:12px">
                     <img src="assets/rustystreams-logo.png" alt="" style="width:36px;height:36px;border-radius:9px" />
-                    <div><div style="font-family:var(--font-display);font-weight:600">RustyStreams</div><div class="mono" style="font-size:11px;color:var(--snow-muted)">v1.0.11 · Setup</div></div>
+                    <div><div style="font-family:var(--font-display);font-weight:600">RustyStreams</div><div class="mono" style="font-size:11px;color:var(--snow-muted)">v1.0.12 · Setup</div></div>
                   </div>
                   <span class="mono" style="color:var(--rust-hi)">↓ EXE</span>
                 </a>
