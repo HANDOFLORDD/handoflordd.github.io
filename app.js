@@ -581,7 +581,7 @@
      7. ACT IV: RUSTYSTREAMS SHOWDOWN + SPOILER PEEK + UPDATER + STAR BURST
      ------------------------------------------------------------------------ */
   const benchMap = {
-    playback: { rVal: '~100 MB', rPct: 16, oVal: '~640 MB', oPct: 100, msg: 'RAM cut from 1.5 GB down to ~100 MB on live 4K HDR10 (5×–6× lower than Stremio) with under 0.3% CPU. Debrid & HTTP streams skip the torrent engine completely.' },
+    playback: { rVal: '~100 MB', rPct: 9, oVal: '~1.1 GB', oPct: 100, msg: '8×–15× less RAM on live 4K HDR10 (~100 MB vs 800 MB–1.5 GB in Stremio) with under 0.3% CPU. Debrid & HTTP streams skip the torrent engine completely.' },
     idle: { rVal: '~3 MB', rPct: 2, oVal: '~710 MB', oPct: 100, msg: 'Over 200× lighter while browsing your catalog (~3 MB vs ~600–800 MB in Stremio). The video engine stays completely unloaded until you press Play.' },
     init: { rVal: 'Instant', rPct: 3, oVal: '~2.5 s', oPct: 100, msg: '40× faster startup — opens in a blink (38 ms) with built-in AMD FSR, CAS, Anime4K upscaling, HDR10, and Smart Skip.' }
   };
@@ -618,7 +618,7 @@
     sdOBar.style.transition = 'width 1.4s cubic-bezier(0.25,0.46,0.45,0.94)';
     sdRBar.style.width = `${d.rPct}%`;
     sdOBar.style.width = `${d.oPct}%`;
-    notchNotify('RustyStreams · 15× RAM cut · 40× faster load', 'rust', 2000);
+    notchNotify('RustyStreams · 10× less RAM · 40× faster load', 'rust', 2000);
   });
 
   // Spoiler Peek
