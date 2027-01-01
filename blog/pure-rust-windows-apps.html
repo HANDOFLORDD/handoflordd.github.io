@@ -136,7 +136,7 @@
         <tbody>
           <tr><td>Dynamic Island / Notch</td><td>Electron / WebView2 (250–500 MB)</td><td><strong>RustyNotch</strong> (Direct2D + DirectComposition)</td><td><strong>1.9 MB EXE · ~15 MB RAM · 60–360 Hz</strong></td></tr>
           <tr><td>Universal PC RGB Sync</td><td>SignalRGB / iCUE / Armoury (500–1,200 MB)</td><td><strong>LumenRGB</strong> (USB HID + PawnIO SMBus)</td><td><strong>2.2 MB EXE · ~2–5 MB tray RAM · 0.0% static CPU</strong></td></tr>
-          <tr><td>Stremio Addon Client</td><td>WebView2 + Node server (~639 MB playback)</td><td><strong>RustyStreams</strong> (Slint Skia GL + lazy libmpv)</td><td><strong>~100–155 MB 1080p playback · 17 ms mpv init</strong></td></tr>
+          <tr><td>Stremio Addon Client</td><td>WebView2 + Node server (800 MB–1.5 GB 4K)</td><td><strong>RustyStreams</strong> (Slint + lazy libmpv)</td><td><strong>~100 MB 4K HDR10 · ~3 MB idle · 38 ms load</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -176,17 +176,17 @@
       <li><strong>Layer 4 &amp; 5:</strong> Declarative 20-line JSON device plugins plus an opt-in OpenRGB SDK v3 Bridge.</li>
     </ul>
 
-    <h2>3. RustyStreams: Cutting Live 1080p Playback RAM to ~100–155 MB</h2>
+    <h2>3. RustyStreams: Cutting Live 4K HDR10 RAM to ~100 MB</h2>
     <p>
-      <a href="https://github.com/HANDOFLORDD/rustystreams">RustyStreams</a> replaces the heavy WebView2 + always-on Node.js server stack with Rust, Slint (Skia OpenGL), and dynamically loaded <code>libmpv-2.dll</code>.
+      <a href="https://github.com/HANDOFLORDD/rustystreams">RustyStreams</a> replaces the heavy WebView2 + always-on Node.js server stack with Rust, Slint (DirectComposition/Skia), and dynamically loaded <code>libmpv-2.dll</code>.
     </p>
 
     <div class="callout">
-      <p><strong>Design rule — Lazy Everything:</strong> While browsing catalogs, <code>libmpv</code>, OpenGL video textures, hover-trailer decoders, and the embedded <code>libtorrent</code> server stay completely unloaded. When you hit Play, <code>libmpv</code> initializes in <strong>17 ms</strong>.</p>
+      <p><strong>Design rule — Lazy Everything:</strong> While browsing catalogs, <code>libmpv</code>, video textures, hover-trailer decoders, and the embedded torrent server stay completely unloaded (~3 MB idle RAM). Cold startup completes in <strong>38 ms</strong>.</p>
     </div>
 
     <ul>
-      <li><strong>4×–6× Lower Active RAM:</strong> ~100–155 MB during live 1080p fullscreen playback vs ~639 MB in official Stremio Desktop.</li>
+      <li><strong>10× Lower Active RAM:</strong> ~100 MB during live 4K HDR10 fullscreen playback (with &lt; 0.3% CPU) vs 800 MB–1.5 GB in official Stremio Desktop.</li>
       <li><strong>Zero-Login Offline Migration:</strong> Pulls addons, library, and resume positions locally from Stremio Desktop without touching credentials.</li>
       <li><strong>Live GitHub Self-Updater &amp; Clean Exit:</strong> Automatic + manual GitHub Releases update checking with silent relaunch, and ~20 ms teardown on exit.</li>
     </ul>

@@ -50,7 +50,7 @@
         "name": "LumenRGB",
         "operatingSystem": "Windows 10, Windows 11",
         "applicationCategory": "UtilitiesApplication",
-        "softwareVersion": "2.0.1",
+        "softwareVersion": "2.1.0",
         "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
         "url": "https://github.com/HANDOFLORDD/lumenrgb",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -221,19 +221,19 @@
               <div class="ap-slide" data-ap-slide="streams">
                 <div class="ap-streams-view">
                   <div class="meta-label" style="display:flex;justify-content:space-between;color:var(--snow-2)">
-                    <span>RUSTYSTREAMS v1.0.11 · SLINT + LAZY LIBMPV</span>
+                    <span>RUSTYSTREAMS v1.0.12 · SLINT + LAZY LIBMPV</span>
                     <span style="color:#34d399">TRUE ZERO #000000 OLED</span>
                   </div>
                   <div class="ap-streams-grid">
                     <div>
-                      <div class="meta-label" style="color:var(--rust-hi);margin-bottom:8px">ACTIVE 1080P PLAYBACK</div>
-                      <div class="ap-big-num">~120 MB</div>
-                      <p style="color:var(--snow-2);margin-top:10px;font-size:15px">4× to 6× lighter than official Stremio Desktop (~639 MB), with 1-click offline Stremio migration and live GitHub self-updates.</p>
+                      <div class="meta-label" style="color:var(--rust-hi);margin-bottom:8px">ACTIVE 4K HDR10 PLAYBACK</div>
+                      <div class="ap-big-num">~100 MB</div>
+                      <p style="color:var(--snow-2);margin-top:10px;font-size:15px">10× less RAM than Official Stremio Desktop (800 MB–1.5 GB on 4K HDR10), 200× lighter idle (~3 MB), and 1-click offline Stremio migration.</p>
                     </div>
                     <div style="border-left:1px solid var(--snow-line);padding-left:32px">
-                      <div class="meta-label" style="color:var(--snow-2);margin-bottom:8px">LIBMPV ENGINE INIT</div>
-                      <div class="ap-big-num">17 ms</div>
-                      <p style="color:var(--snow-2);margin-top:10px;font-size:15px">Zero login walls. Embedded torrent engine stays completely off for Debrid/HTTP streams and exits cleanly in ~20 ms.</p>
+                      <div class="meta-label" style="color:var(--snow-2);margin-bottom:8px">COLD STARTUP TIME</div>
+                      <div class="ap-big-num">38 ms</div>
+                      <p style="color:var(--snow-2);margin-top:10px;font-size:15px">40× faster startup with zero login walls and zero telemetry. Embedded torrent engine stays completely off for Debrid/HTTP streams.</p>
                     </div>
                   </div>
                   <div class="meta-label" style="display:flex;justify-content:space-between;color:var(--snow-muted);padding-top:18px;border-top:1px solid var(--snow-line)">
@@ -359,7 +359,7 @@
       <div class="lumen-ambient" aria-hidden="true"></div>
       <div class="wrap" style="position:relative;z-index:1">
         <div class="chapter-rule meta-label">
-          <span>CHAPTER 02 — LUMENRGB v2.0.1</span>
+          <span>CHAPTER 02 — LUMENRGB v2.1.0</span>
           <span>OKLAB COLOR SCIENCE · 708+ DEVICES · PAWNIO SMBUS</span>
         </div>
 
@@ -452,7 +452,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:28px">
           <span class="meta-label" style="color:var(--snow-2)">ZERO ACCOUNTS · ZERO SUBSCRIPTIONS · 20-LINE JSON DEVICE PLUGINS</span>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-snow magnetic" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">Download LumenRGB v2.0.1</a>
+            <a class="btn btn-snow magnetic" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">Download LumenRGB v2.1.0</a>
             <a class="btn btn-outline-snow" href="https://rustyard.store/apps/lumenrgb/" target="_blank" rel="noopener">Rustyard</a>
             <a class="btn btn-outline-snow" href="https://github.com/HANDOFLORDD/lumenrgb" target="_blank" rel="noopener">★ Star</a>
           </div>
@@ -725,7 +725,7 @@
                 <a class="dl-row" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">
                   <div style="display:flex;align-items:center;gap:12px">
                     <img src="assets/lumen-logo.png" alt="" style="width:36px;height:36px;border-radius:9px" />
-                    <div><div style="font-family:var(--font-display);font-weight:600">LumenRGB</div><div class="mono" style="font-size:11px;color:var(--snow-muted)">v2.0.1 · 2.2 MB</div></div>
+                    <div><div style="font-family:var(--font-display);font-weight:600">LumenRGB</div><div class="mono" style="font-size:11px;color:var(--snow-muted)">v2.1.0 · 2.2 MB</div></div>
                   </div>
                   <span class="mono" style="color:#34d399">↓ EXE</span>
                 </a>
@@ -778,11 +778,12 @@
         <footer class="footer-bottom">
           <div>Built in Pure Rust by <strong style="color:var(--snow)">HANDOFLORDD</strong> · Strong Copyleft GPL-3.0 · Zero Telemetry</div>
           <div class="footer-links">
-            <a href="https://github.com/HANDOFLORDD/rustynotch" target="_blank" rel="noopener">RustyNotch</a>
-            <a href="https://github.com/HANDOFLORDD/lumenrgb" target="_blank" rel="noopener">LumenRGB</a>
-            <a href="https://github.com/HANDOFLORDD/rustystreams" target="_blank" rel="noopener">RustyStreams</a>
+            <a href="windows-dynamic-island/">Windows Dynamic Island</a>
+            <a href="signalrgb-alternative/">SignalRGB Alternative</a>
+            <a href="stremio-alternative/">Stremio Alternative</a>
             <a href="https://github.com/HANDOFLORDD/scoop-bucket" target="_blank" rel="noopener">Scoop Bucket</a>
             <a href="blog/pure-rust-windows-apps.html">Essay</a>
+            <a href="llms.txt">llms.txt</a>
           </div>
         </footer>
       </div>

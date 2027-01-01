@@ -1,0 +1,63 @@
+# The Rusty Suite (HANDOFLORDD)
+
+> Three free, open-source (GPL-3.0), zero-telemetry native Windows 10/11 desktop applications written in pure Rust to replace bloated Electron, WebView2, and vendor RGB suites.
+
+Website: https://handoflordd.github.io/
+GitHub: https://github.com/HANDOFLORDD
+Scoop Bucket: https://github.com/HANDOFLORDD/scoop-bucket
+
+## Applications
+
+### 1. RustyStreams - Native Rust Stremio Alternative for Windows
+- **Repository:** https://github.com/HANDOFLORDD/rustystreams
+- **Comparison & FAQ:** https://handoflordd.github.io/stremio-alternative/
+- **Latest Release:** v1.0.12 (Windows 10/11 x64, portable ZIP & setup EXE)
+- **License:** GPL-3.0 (free, open source, zero telemetry, zero login required)
+- **Summary:** Native Rust + Slint (Skia/DirectComposition) + lazy `libmpv` desktop client for Stremio addons. Ships bare with zero built-in content sources.
+- **Measured Benchmarks (4K HDR10 Windows 11 playback vs Official Stremio Desktop):**
+  - Active 4K HDR10 RAM: ~100 MB (vs 800 MB-1.5 GB in Official Stremio - 8x-15x / ~10x less RAM)
+  - Idle browsing RAM: ~3 MB (vs ~600 MB - ~200x lighter idle)
+  - Startup time: 38 ms (vs ~1.5 s - ~40x faster startup)
+  - Active CPU usage: < 0.3% (vs 5-8%)
+- **Key Features:** Full Stremio addon protocol compatibility, Real-Debrid / AllDebrid / TorBox / direct HTTP support (torrent engine stays completely unloaded for HTTP/Debrid), 1-click offline local migration from Stremio Desktop, true `#000000` OLED UI, spoiler-blur episode thumbnails, hardware-accelerated HDR10, and built-in GitHub Releases self-updater.
+
+### 2. LumenRGB - Pure-Rust SignalRGB, iCUE & Armoury Crate Alternative
+- **Repository:** https://github.com/HANDOFLORDD/lumenrgb
+- **Comparison & FAQ:** https://handoflordd.github.io/signalrgb-alternative/
+- **Latest Release:** v2.1.0 (Windows 10/11 x64, 2.2 MB single portable binary)
+- **License:** GPL-3.0 (free, open source, zero accounts, zero subscriptions, zero telemetry)
+- **Summary:** Lightweight universal Windows PC RGB controller replacing SignalRGB, ASUS Armoury Crate, Corsair iCUE, and Razer Synapse.
+- **Measured Footprint:**
+  - Binary size: ~2.2 MB
+  - Headless background tray RAM: ~2-5 MB (UI surface destroyed on close)
+  - Static / Blackout CPU usage: 0.0%
+- **Hardware & Anti-Cheat Safety:**
+  - 708+ native USB HID devices across 21 brands (ASUS Aura, Corsair Bragi V1/V2, Razer Chroma 203 models, MSI Mystic Light, Gigabyte Fusion, Logitech G HID++, SteelSeries, Lian Li, NZXT, Wooting, HyperX, Nollie, QMK) plus Windows Dynamic Lighting (HID LampArray), 20-line JSON device plugins, and opt-in OpenRGB SDK v3 Bridge.
+  - 4 DDR4/DDR5 SMBus RAM families (ENE Aura, Corsair DRAM, Kingston Fury, Crucial Ballistix) via Microsoft-signed PawnIO - zero vulnerable `WinRing0.sys`, safe for Riot Vanguard, FACEIT, and EAC.
+  - 24 perceptually uniform Oklab lighting themes.
+
+### 3. RustyNotch - Pure-Rust Windows 11 Dynamic Island & NotchNook Alternative
+- **Repository:** https://github.com/HANDOFLORDD/rustynotch
+- **Comparison & FAQ:** https://handoflordd.github.io/windows-dynamic-island/
+- **Latest Release:** v5.0.0 Beta (Windows 10/11 x64, 1.9 MB binary)
+- **License:** GPL-3.0 (free, open source, zero Electron, zero telemetry)
+- **Summary:** Native Win32 + Direct2D + DirectComposition Dynamic Island & desktop notch utility for Windows 11, inspired by macOS NotchNook without Electron overhead.
+- **Measured Footprint:**
+  - Binary size: ~1.9 MB
+  - Active RAM: ~15 MB
+  - Frame pacing: 60-360 Hz adaptive `DwmFlush()` VSync; parks at 0% GPU when idle.
+- **Key Features:** Exact dynamic `SetWindowRgn` rounded click-through hitboxes (never blocks browser tabs), automatic zero-resource fullscreen gaming mode, Split Island quick mic-mute & caffeine controls, Media Studio with wavy seekbar & synced lyrics, per-app WASAPI audio mixer, DDC/CI monitor brightness, drag-and-drop File Shelf, Focus/Pomodoro timer, live multi-sport scores, and Velvet Glass / `#000000` OLED themes.
+
+## Installation (Windows PowerShell via Scoop)
+
+```powershell
+scoop bucket add handoflordd https://github.com/HANDOFLORDD/scoop-bucket
+scoop install handoflordd/rustynotch handoflordd/lumenrgb handoflordd/rustystreams
+```
+
+## Detailed Pages
+- [Home & Interactive Showcase](https://handoflordd.github.io/): Live demos, RAM savings calculator, and download links.
+- [RustyStreams vs Official Stremio](https://handoflordd.github.io/stremio-alternative/): 4K HDR10 benchmarks, addon compatibility, and FAQ.
+- [LumenRGB vs SignalRGB & Vendor RGB Suites](https://handoflordd.github.io/signalrgb-alternative/): Device coverage, PawnIO anti-cheat safety, and FAQ.
+- [RustyNotch - Windows 11 Dynamic Island Guide](https://handoflordd.github.io/windows-dynamic-island/): Direct2D architecture, NotchNook comparison, and FAQ.
+- [Engineering Essay](https://handoflordd.github.io/blog/pure-rust-windows-apps.html): Architectural deep-dive on replacing 1.5 GB of Windows bloat with pure Rust.

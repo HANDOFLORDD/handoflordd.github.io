@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RustyStreams — Lightweight Native Rust Stremio Alternative for Windows (10× Less RAM)</title>
+  <meta name="description" content="Looking for a lighter Stremio alternative on Windows? RustyStreams is a pure-Rust, zero-login, zero-telemetry native client for Stremio addons using ~100 MB RAM on 4K HDR10 (10x less than Stremio), 200x lighter idle, and 38 ms startup." />
+  <link rel="canonical" href="https://handoflordd.github.io/stremio-alternative/" />
+  <link rel="icon" type="image/png" href="../assets/rustystreams-logo.png" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://handoflordd.github.io/stremio-alternative/" />
+  <meta property="og:title" content="RustyStreams — Lightweight Native Rust Stremio Alternative for Windows" />
+  <meta property="og:description" content="10× less RAM (~100 MB vs 800 MB–1.5 GB on 4K HDR10), 200× lighter idle, 40× faster startup, zero login, zero telemetry, GPL-3.0 open source." />
+  <meta property="og:image" content="https://handoflordd.github.io/assets/og-suite.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "RustyStreams",
+        "alternateName": "Lightweight Stremio Alternative for Windows",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "MultimediaApplication",
+        "softwareVersion": "1.0.12",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+        "url": "https://handoflordd.github.io/stremio-alternative/",
+        "downloadUrl": "https://github.com/HANDOFLORDD/rustystreams/releases/latest",
+        "codeRepository": "https://github.com/HANDOFLORDD/rustystreams",
+        "author": { "@type": "Person", "name": "HANDOFLORDD", "url": "https://github.com/HANDOFLORDD" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free, GPL-3.0 native Rust Windows client for Stremio addons using ~100 MB RAM on 4K HDR10 playback (10x less than official Stremio Desktop), ~3 MB idle RAM, 38 ms startup, zero login, and zero telemetry."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is RustyStreams compatible with standard Stremio addons?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. RustyStreams implements the Stremio addon protocol directly and includes a 1-click offline local migrator that imports your existing addons, library, and watch progress from Stremio Desktop without needing a Stremio login or account. It ships completely bare with zero built-in content sources."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much RAM does RustyStreams use compared to Official Stremio Desktop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "During live 4K HDR10 playback on Windows 11, RustyStreams uses ~100 MB of RAM compared to 800 MB–1.5 GB in Official Stremio Desktop (8x to 15x less RAM). While idle browsing catalogs, RustyStreams drops to ~3 MB vs ~600 MB in Stremio, and launches in 38 ms vs ~1.5 seconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does RustyStreams require an account or send telemetry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. RustyStreams requires zero login, collects zero analytics or telemetry, and stores your library and preferences strictly locally. Source code is published under GPL-3.0 with public GitHub Actions Build Provenance Attestations and SHA256SUMS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does RustyStreams work with Real-Debrid, AllDebrid, and direct HTTP streams?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Any Debrid or direct HTTP stream returned by your Stremio addons plays natively through lazy-loaded libmpv with hardware-accelerated HDR10, and the embedded torrent engine stays completely unloaded for HTTP/Debrid streams."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install RustyStreams on Windows 10 or Windows 11?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the portable ZIP or Windows x64 installer from GitHub Releases (github.com/HANDOFLORDD/rustystreams/releases/latest), or install via Scoop in PowerShell: scoop bucket add handoflordd https://github.com/HANDOFLORDD/scoop-bucket && scoop install handoflordd/rustystreams."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --paper: #f3f0ea;
+      --paper-2: #eae6dd;
+      --ink: #0d0d0f;
+      --ink-2: #44423d;
+      --muted: #78756e;
+      --line: rgba(13, 13, 15, 0.13);
+      --rust: #d94e1f;
+      --emerald: #0f766e;
+      --purple: #6d28d9;
+      --font-display: 'General Sans', -apple-system, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Satoshi', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--paper); color: var(--ink); scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--font-body); background: var(--paper); color: var(--ink); line-height: 1.7; }
+    a { color: var(--rust); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-bar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(243, 240, 234, 0.9);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .top-in {
+      max-width: 920px; margin: 0 auto; padding: 15px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      font-family: var(--font-display); font-size: 13.5px; font-weight: 600;
+    }
+    .top-in a { color: var(--ink); }
+    .top-nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; }
+    .top-nav a { color: var(--ink-2); font-weight: 500; }
+    .top-nav a.active { color: var(--rust); font-weight: 600; }
+    main { max-width: 920px; margin: 0 auto; padding: 64px 24px 96px; }
+    .kicker {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rust); margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5.2vw, 56px);
+      font-weight: 500; letter-spacing: -0.04em; line-height: 1.02;
+      margin-bottom: 20px;
+    }
+    .serif-it { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--rust); font-size: 1.08em; }
+    .lead { font-size: 18px; color: var(--ink-2); max-width: 720px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-family: var(--font-display);
+      font-weight: 600; font-size: 13.5px; transition: background 0.18s, color 0.18s;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-ink { background: var(--ink); color: var(--paper) !important; }
+    .btn-ink:hover { background: var(--rust); color: #fff !important; }
+    .btn-out { border: 1px solid var(--ink); color: var(--ink) !important; }
+    .btn-out:hover { background: var(--ink); color: var(--paper) !important; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+      margin: 0 0 48px;
+    }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi {
+      background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 18px 16px;
+    }
+    .kpi-val {
+      font-family: var(--font-display); font-size: 28px; font-weight: 600;
+      letter-spacing: -0.03em; color: var(--ink); line-height: 1.1;
+    }
+    .kpi-lbl {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); margin-top: 6px;
+    }
+
+    h2 {
+      font-family: var(--font-display); font-size: 28px; font-weight: 500;
+      letter-spacing: -0.03em; margin: 48px 0 14px; color: var(--ink);
+    }
+    p { margin-bottom: 16px; color: var(--ink-2); font-size: 16.5px; }
+    strong { color: var(--ink); font-weight: 600; }
+    ul { margin: 0 0 22px 20px; color: var(--ink-2); font-size: 16px; }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: var(--font-mono); background: rgba(13, 13, 15, 0.06);
+      border: 1px solid var(--line); padding: 2px 6px; border-radius: 5px;
+      font-size: 0.85em; color: var(--ink);
+    }
+    pre {
+      background: var(--ink); color: var(--paper); border-radius: 14px;
+      padding: 18px 20px; overflow-x: auto; font-family: var(--font-mono);
+      font-size: 13px; line-height: 1.6; margin: 18px 0 28px;
+    }
+    pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+
+    .table-wrap {
+      overflow-x: auto; margin: 20px 0 36px;
+      border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .win { color: var(--emerald); font-weight: 600; }
+    .cmp { color: var(--purple); font-weight: 600; }
+
+    .faq-list { border-top: 1px solid var(--line); margin-top: 16px; }
+    details.faq { border-bottom: 1px solid var(--line); padding: 16px 0; }
+    details.faq summary {
+      cursor: pointer; list-style: none; font-family: var(--font-display);
+      font-weight: 600; font-size: 16.5px; color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-family: var(--font-mono); color: var(--rust); font-size: 18px; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin: 12px 0 0; font-size: 15.5px; }
+
+    .cta-box {
+      margin-top: 52px; padding: 30px 32px; border-radius: 20px;
+      background: var(--ink); color: var(--paper);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; background: var(--paper);
+      color: var(--ink) !important; font-family: var(--font-display); font-weight: 600; font-size: 13.5px;
+    }
+    .cta-btn:hover { text-decoration: none; background: var(--rust); color: #fff !important; }
+    footer {
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+    }
+    footer a { color: var(--ink-2); }
+  </style>
+</head>
+<body>
+  <nav class="top-bar" aria-label="Comparison navigation">
+    <div class="top-in">
+      <a href="../index.html">← The Rusty Suite</a>
+      <div class="top-nav">
+        <a class="active" href="../stremio-alternative/">Stremio Alternative</a>
+        <a href="../signalrgb-alternative/">SignalRGB Alternative</a>
+        <a href="../windows-dynamic-island/">Windows Dynamic Island</a>
+        <a href="https://github.com/HANDOFLORDD/rustystreams" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="kicker">Windows 10 &amp; 11 · Pure Rust · GPL-3.0 Open Source</div>
+    <h1>The Lightweight Native Rust <span class="serif-it">Stremio Alternative</span></h1>
+    <p class="lead">
+      <strong>RustyStreams</strong> is a native Windows desktop client for Stremio addons built in pure Rust, Slint, and lazy-loaded <code>libmpv</code> — replacing Chromium/WebView2 and always-on Node.js overhead with <strong>~100 MB RAM on live 4K HDR10</strong>, <strong>38 ms startup</strong>, zero login, and zero telemetry.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-ink" href="https://github.com/HANDOFLORDD/rustystreams/releases/latest" target="_blank" rel="noopener">Download RustyStreams v1.0.12 ↓</a>
+      <a class="btn btn-out" href="https://github.com/HANDOFLORDD/rustystreams" target="_blank" rel="noopener">View Source on GitHub</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val">~100 MB</div><div class="kpi-lbl">4K HDR10 RAM (10× less)</div></div>
+      <div class="kpi"><div class="kpi-val">~3 MB</div><div class="kpi-lbl">Idle RAM (200× lighter)</div></div>
+      <div class="kpi"><div class="kpi-val">38 ms</div><div class="kpi-lbl">Startup (40× faster)</div></div>
+      <div class="kpi"><div class="kpi-val">&lt; 0.3%</div><div class="kpi-lbl">Active CPU on 4K HDR10</div></div>
+    </div>
+
+    <h2>RustyStreams vs Official Stremio Desktop (4K HDR10 on Windows 11)</h2>
+    <p>
+      Official Stremio Desktop bundles a browser runtime and keeps a local Node.js server alive even when you only play direct HTTP or Debrid streams. RustyStreams runs natively on Win32/DirectComposition and keeps heavy media engines completely unloaded until the millisecond you press Play.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>RustyStreams v1.0.12</th><th>Official Stremio Desktop</th><th>Difference</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>4K HDR10 Playback RAM</td><td class="win">~100 MB</td><td class="cmp">800 MB – 1.5 GB</td><td><strong>8× – 15× less RAM</strong></td></tr>
+          <tr><td>Idle Browsing RAM</td><td class="win">~3 MB</td><td class="cmp">~600 MB</td><td><strong>~200× lighter idle</strong></td></tr>
+          <tr><td>Cold Startup Time</td><td class="win">38 ms</td><td class="cmp">~1.5 seconds</td><td><strong>~40× faster load</strong></td></tr>
+          <tr><td>4K HDR10 CPU Usage</td><td class="win">&lt; 0.3%</td><td class="cmp">5% – 8%</td><td><strong>10× – 15× lower CPU</strong></td></tr>
+          <tr><td>Account &amp; Telemetry</td><td class="win">Zero login · Zero telemetry</td><td class="cmp">Account-centric sync</td><td><strong>100% local &amp; private</strong></td></tr>
+          <tr><td>Addon Ecosystem</td><td class="win">Stremio protocol + 1-click import</td><td class="cmp">Stremio protocol</td><td><strong>Drop-in compatible</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Why Users Switch to RustyStreams</h2>
+    <ul>
+      <li><strong>Zero Browser Tax:</strong> No Electron, no WebView2, no Chromium helper processes lingering in Task Manager after you close a show.</li>
+      <li><strong>1-Click Offline Stremio Migration:</strong> Imports your existing Stremio Desktop addons, library, and resume positions locally without touching account credentials.</li>
+      <li><strong>Built for OLED &amp; 4K HDR10:</strong> True <code>#000000</code> Obsidian UI, hardware-accelerated <code>libmpv</code> decoding, smart next-episode spoiler blur, and clean ~20 ms teardown.</li>
+      <li><strong>Ships Completely Bare:</strong> RustyStreams includes zero built-in media or content sources; you bring your own Stremio-compatible addons.</li>
+    </ul>
+
+    <h2>Install in 10 Seconds</h2>
+    <p>Install via <a href="https://scoop.sh/" target="_blank" rel="noopener">Scoop</a> in Windows PowerShell or grab the portable ZIP / Setup EXE directly from GitHub Releases (every build includes <code>SHA256SUMS.txt</code> and GitHub Actions Build Provenance):</p>
+    <pre><code>scoop bucket add handoflordd https://github.com/HANDOFLORDD/scoop-bucket
+scoop install handoflordd/rustystreams</code></pre>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary>Is RustyStreams compatible with standard Stremio addons?</summary>
+        <p>Yes. RustyStreams supports the Stremio addon protocol natively and includes a 1-click offline local migrator that copies your addons, library, and watch history directly from a local Stremio Desktop installation.</p>
+      </details>
+      <details class="faq">
+        <summary>How much RAM does RustyStreams use on 4K HDR10?</summary>
+        <p>Measured on Windows 11 x64 during live 4K HDR10 playback, RustyStreams runs at ~100 MB total RAM with under 0.3% CPU, compared to 800 MB–1.5 GB in Official Stremio Desktop. While idle, it drops to ~3 MB.</p>
+      </details>
+      <details class="faq">
+        <summary>Do I need an account or login?</summary>
+        <p>No. RustyStreams requires zero login, collects zero telemetry, and keeps your settings, library, and watch progress strictly on your own machine.</p>
+      </details>
+      <details class="faq">
+        <summary>Does it work with Real-Debrid, AllDebrid, and direct HTTP streams?</summary>
+        <p>Yes. HTTP and Debrid streams returned by your addons play directly through lazy-loaded <code>libmpv</code> while keeping the torrent engine completely unloaded.</p>
+      </details>
+      <details class="faq">
+        <summary>Is RustyStreams free and open source?</summary>
+        <p>Yes. RustyStreams is 100% free and licensed under strong copyleft <strong>GPL-3.0</strong> with full source code and reproducible GitHub Actions releases.</p>
+      </details>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <div style="font-family:var(--font-display);font-weight:500;font-size:21px;margin-bottom:4px">Try RustyStreams v1.0.12</div>
+        <div style="font-size:14px;color:rgba(243,240,234,0.75)">10× less RAM · 200× lighter idle · 40× faster startup · GPL-3.0.</div>
+      </div>
+      <a class="cta-btn" href="https://github.com/HANDOFLORDD/rustystreams/releases/latest" target="_blank" rel="noopener">Download Latest Release →</a>
+    </div>
+
+    <footer>
+      <span>THE RUSTY SUITE · HANDOFLORDD · GPL-3.0</span>
+      <span>
+        <a href="../index.html">Home</a> ·
+        <a href="../signalrgb-alternative/">SignalRGB Alternative</a> ·
+        <a href="../windows-dynamic-island/">Windows Dynamic Island</a> ·
+        <a href="../llms.txt">llms.txt</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
