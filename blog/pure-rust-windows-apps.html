@@ -157,7 +157,7 @@
       Active spring animations sync directly to <code>DwmFlush()</code> (matching each monitor's native refresh rate from 60 to 360 Hz) and park immediately when settled. The moment Windows reports a fullscreen or borderless game, RustyNotch hides completely, suspends pollers, and trims its working set.
     </p>
 
-    <h2>2. LumenRGB: 24 Oklab Themes &amp; 708+ Devices in 2–5 MB</h2>
+    <h2>2. LumenRGB: 24 Oklab Themes &amp; 1,350+ Devices in 2–5 MB</h2>
     <p>
       RGB software has earned one of the worst reputations in PC hardware: multi-gigabyte installers, mandatory accounts, paid subscriptions, and legacy <code>WinRing0.sys</code> drivers flagged by Defender, Vanguard, FACEIT, and EAC.
     </p>
@@ -168,12 +168,12 @@
       LumenRGB splits its runtime cleanly into a headless Rust lighting daemon and an on-demand interface. The moment you close the window, the UI surface is destroyed completely while the 60 FPS Rust HID engine continues in the system tray at <strong>~2–5 MB of RAM</strong> (and parks at <strong>0.0% CPU</strong> on static themes or Instant Blackout).
     </p>
 
-    <h3>5-Layer Conflict-Free Hardware Discovery + PawnIO SMBus</h3>
+    <h3>7-Layer Conflict-Free Hardware Discovery + NVAPI &amp; PawnIO SMBus</h3>
     <ul>
-      <li><strong>Layer 1:</strong> Dedicated native Rust drivers for ASUS Aura USB, Royuan/Attack Shark keyboards, and 4 DDR4/DDR5 SMBus RAM families (ENE Aura, Corsair DRAM, Kingston Fury, Crucial Ballistix) via Microsoft-signed <a href="https://pawnio.eu/" target="_blank" rel="noopener">PawnIO</a>.</li>
-      <li><strong>Layer 2:</strong> Universal Windows Dynamic Lighting (<code>HID LampArray</code>).</li>
-      <li><strong>Layer 3:</strong> Compiled 708-model native USB HID catalog across 21 brands (MSI, Gigabyte, Razer 203 models, Corsair Bragi V1/V2, Logitech HID++, SteelSeries, Lian Li, NZXT, Wooting, HyperX, Nollie, QMK).</li>
-      <li><strong>Layer 4 &amp; 5:</strong> Declarative 20-line JSON device plugins plus an opt-in OpenRGB SDK v3 Bridge.</li>
+      <li><strong>Layer 1:</strong> Dedicated native Rust drivers for ASUS Aura USB, Royuan/Attack Shark keyboards, opt-in Corsair VOID v2, and 6 DDR4/DDR5 SMBus RAM families across 6 host buses via Microsoft-signed <a href="https://pawnio.eu/" target="_blank" rel="noopener">PawnIO</a>.</li>
+      <li><strong>Layer 2:</strong> Universal Windows Dynamic Lighting (<code>HID LampArray</code> with dynamic descriptor parsing &amp; ASUS ROG Omni Receiver unlock).</li>
+      <li><strong>Layer 3:</strong> Compiled 956-entry native USB HID catalog across 35 brands (Razer, MSI, Corsair iCUE LINK &amp; Bragi, ASUS ROG, Logitech HID++, SteelSeries, Thermaltake, Wooting, DRGB, HyperX, NZXT, Cherry/EVision, Lenovo Legion, Nollie, ROCCAT, Sony DualSense/DS4, QMK/VialRGB/Keychron).</li>
+      <li><strong>Layer 4–7:</strong> Declarative 20-line JSON device plugins, anti-cheat-safe native NVIDIA GPU RGB via signed <code>nvapi64.dll</code> (402+ models), opt-in WLED/Govee/WiZ local LAN sync, and an opt-in OpenRGB SDK v0..v5 Bridge.</li>
     </ul>
 
     <h2>3. RustyStreams: Cutting Live 4K HDR10 RAM to ~100 MB</h2>

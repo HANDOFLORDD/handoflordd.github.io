@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Rusty Suite — Native Windows Apps, Unbloated</title>
-  <meta name="description" content="Three pure-Rust open-source Windows 11 apps replacing gigabytes of Electron &amp; vendor bloat: RustyNotch (1.9 MB 360Hz Dynamic Island), LumenRGB (24 live Oklab themes for 708+ devices in ~2-5 MB), and RustyStreams (native Slint + libmpv Stremio client)." />
+  <meta name="description" content="Three pure-Rust open-source Windows 11 apps replacing gigabytes of Electron &amp; vendor bloat: RustyNotch (1.9 MB 360Hz Dynamic Island), LumenRGB (24 live Oklab themes for 1,350+ RGB devices &amp; NVIDIA GPUs in ~2-5 MB), and RustyStreams (native Slint + libmpv Stremio client)." />
   <meta name="keywords" content="RustyNotch, LumenRGB, RustyStreams, Windows 11 Dynamic Island, SignalRGB alternative, iCUE alternative, Stremio native Rust client, pure Rust Windows apps, open source GPL-3.0" />
   <link rel="canonical" href="https://handoflordd.github.io/" />
   <link rel="icon" type="image/png" href="assets/rustynotch-logo.png" />
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://handoflordd.github.io/" />
   <meta property="og:title" content="The Rusty Suite — Native Windows Apps, Unbloated" />
-  <meta property="og:description" content="RustyNotch (1.9 MB 360Hz Dynamic Island), LumenRGB (24 Oklab themes · 708+ RGB devices in ~2–5 MB), and RustyStreams (10× less RAM at ~100 MB on 4K HDR10, 40× faster startup). Free, GPL-3.0, zero telemetry." />
+  <meta property="og:description" content="RustyNotch (1.9 MB 360Hz Dynamic Island), LumenRGB (24 Oklab themes · 1,350+ RGB devices &amp; NVIDIA GPUs in ~2–5 MB), and RustyStreams (10× less RAM at ~100 MB on 4K HDR10, 40× faster startup). Free, GPL-3.0, zero telemetry." />
   <meta property="og:image" content="https://handoflordd.github.io/assets/og-suite.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
@@ -50,11 +50,11 @@
         "name": "LumenRGB",
         "operatingSystem": "Windows 10, Windows 11",
         "applicationCategory": "UtilitiesApplication",
-        "softwareVersion": "2.1.0",
+        "softwareVersion": "2.2.0",
         "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
         "url": "https://github.com/HANDOFLORDD/lumenrgb",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Pure-Rust SignalRGB and iCUE alternative with 24 Oklab color themes, 708+ native USB HID devices, and anti-cheat safe PawnIO DDR4/DDR5 SMBus RAM control at ~2-5 MB tray RAM."
+        "description": "Pure-Rust SignalRGB and iCUE alternative with 24 Oklab color themes, 1,350+ native RGB devices (956 USB HID across 35 brands, 402+ NVIDIA GPUs via nvapi64.dll, 6 SMBus RAM families via PawnIO), and opt-in WLED/Govee/WiZ LAN sync at ~2-5 MB tray RAM."
       },
       {
         "@type": "SoftwareApplication",
@@ -171,7 +171,7 @@
               <img class="idx-icon" src="assets/lumen-logo.png" alt="LumenRGB" />
               <div>
                 <div class="idx-name">LumenRGB</div>
-                <div class="idx-sub">24 Oklab Themes · 708+ Devices · 3 MB</div>
+                <div class="idx-sub">24 Oklab Themes · 1,350+ Devices · 2.5 MB</div>
               </div>
             </div>
             <span class="idx-num">02 ↘</span>
@@ -359,14 +359,14 @@
       <div class="lumen-ambient" aria-hidden="true"></div>
       <div class="wrap" style="position:relative;z-index:1">
         <div class="chapter-rule meta-label">
-          <span>CHAPTER 02 — LUMENRGB v2.1.0</span>
-          <span>OKLAB COLOR SCIENCE · 708+ DEVICES · PAWNIO SMBUS</span>
+          <span>CHAPTER 02 — LUMENRGB v2.2.0</span>
+          <span>OKLAB COLOR SCIENCE · 1,350+ DEVICES · NVIDIA NVAPI · PAWNIO SMBUS</span>
         </div>
 
         <div class="chapter-title-row">
-          <h2 class="cinema-h2">24 living themes.<br/><em class="serif-it" style="color:var(--lumen-accent)">Three</em> megabytes.</h2>
+          <h2 class="cinema-h2">24 living themes.<br/><em class="serif-it" style="color:var(--lumen-accent)">2.5</em> megabytes.</h2>
           <p class="cinema-lead">
-            Replace Armoury Crate, Corsair iCUE, Razer Synapse, and paid RGB subscriptions with one 2.2 MB Rust engine. Select any live Oklab theme below to transform the stage.
+            Replace Armoury Crate, Corsair iCUE, Razer Synapse, and paid RGB subscriptions with one 2.5 MB Rust engine covering 1,350+ USB HID, NVIDIA GPU, SMBus RAM &amp; LAN devices. Select any live Oklab theme below to transform the stage.
           </p>
         </div>
 
@@ -380,7 +380,7 @@
                   <div class="proj-mode-tabs" role="tablist" aria-label="LumenRGB Exhibition Mode">
                     <button class="proj-tab active" data-lview="themes">Live Themes</button>
                     <button class="proj-tab" data-lview="scenes">Real App: 24 Themes</button>
-                    <button class="proj-tab" data-lview="hardware">Real App: 708+ Devices</button>
+                    <button class="proj-tab" data-lview="hardware">Real App: 1,350+ Devices</button>
                   </div>
                   <span class="meta-label" style="color:rgba(255,255,255,0.78)">~2–5 MB TRAY · 0.0% STATIC CPU</span>
                 </div>
@@ -411,7 +411,7 @@
               <div class="proj-mode-tabs">
                 <button class="proj-tab" data-lview="themes">Live Themes</button>
                 <button class="proj-tab active" data-lview="scenes">Real App: 24 Themes</button>
-                <button class="proj-tab" data-lview="hardware">Real App: 708+ Devices</button>
+                <button class="proj-tab" data-lview="hardware">Real App: 1,350+ Devices</button>
               </div>
               <span class="meta-label" style="color:var(--snow-2)">ACTUAL DESKTOP CAPTURE · LUMENRGB 2.0</span>
             </div>
@@ -423,7 +423,7 @@
               <div class="proj-mode-tabs">
                 <button class="proj-tab" data-lview="themes">Live Themes</button>
                 <button class="proj-tab" data-lview="scenes">Real App: 24 Themes</button>
-                <button class="proj-tab active" data-lview="hardware">Real App: 708+ Devices</button>
+                <button class="proj-tab active" data-lview="hardware">Real App: 1,350+ Devices</button>
               </div>
               <span class="meta-label" style="color:var(--snow-2)">PAWNIO DDR5 SMBUS · ZERO WINRING0</span>
             </div>
@@ -436,7 +436,7 @@
 
         <!-- Architectural Spec Strip -->
         <div class="lumen-specs-bar">
-          <div class="ls-cell"><strong>708+</strong><span>Native USB HID models</span></div>
+          <div class="ls-cell"><strong>1,350+</strong><span>Native RGB &amp; GPU models</span></div>
           <div class="ls-cell"><strong>~2–5 MB</strong><span>Headless tray RAM</span></div>
           <div class="ls-cell"><strong>PawnIO</strong><span>Vanguard &amp; FACEIT safe</span></div>
           <div class="ls-cell"><strong>0.0%</strong><span>CPU on static &amp; blackout</span></div>
@@ -444,15 +444,15 @@
 
         <div class="marquee-rail" aria-label="Supported Hardware Brands">
           <div class="marquee-inner">
-            <span>ASUS AURA</span><span>·</span><span>CORSAIR BRAGI</span><span>·</span><span>RAZER CHROMA (203)</span><span>·</span><span>MSI MYSTIC LIGHT</span><span>·</span><span>PAWNIO DDR4/DDR5</span><span>·</span><span>LOGITECH G HID++</span><span>·</span><span>GIGABYTE FUSION</span><span>·</span><span>LIAN LI</span><span>·</span><span>NZXT</span><span>·</span><span>WOOTING</span><span>·</span><span>STEELSERIES</span><span>·</span><span>HYPERX</span><span>·</span><span>KINGSTON FURY</span><span>·</span><span>CRUCIAL BALLISTIX</span><span>·</span><span>NOLLIE</span><span>·</span><span>QMK OPENRGB</span><span>·</span>
-            <span>ASUS AURA</span><span>·</span><span>CORSAIR BRAGI</span><span>·</span><span>RAZER CHROMA (203)</span><span>·</span><span>MSI MYSTIC LIGHT</span><span>·</span><span>PAWNIO DDR4/DDR5</span><span>·</span><span>LOGITECH G HID++</span><span>·</span><span>GIGABYTE FUSION</span><span>·</span><span>LIAN LI</span><span>·</span><span>NZXT</span><span>·</span><span>WOOTING</span><span>·</span><span>STEELSERIES</span><span>·</span><span>HYPERX</span><span>·</span><span>KINGSTON FURY</span><span>·</span><span>CRUCIAL BALLISTIX</span><span>·</span><span>NOLLIE</span><span>·</span><span>QMK OPENRGB</span><span>·</span>
+            <span>ASUS AURA &amp; ROG</span><span>·</span><span>NVIDIA NVAPI (402+)</span><span>·</span><span>CORSAIR iCUE LINK &amp; BRAGI</span><span>·</span><span>RAZER CHROMA (191)</span><span>·</span><span>MSI MYSTIC LIGHT</span><span>·</span><span>PAWNIO DDR4/DDR5 (6 FAMILIES)</span><span>·</span><span>LOGITECH G HID++</span><span>·</span><span>GIGABYTE FUSION</span><span>·</span><span>LIAN LI</span><span>·</span><span>NZXT</span><span>·</span><span>WOOTING</span><span>·</span><span>STEELSERIES</span><span>·</span><span>HYPERX</span><span>·</span><span>SONY DUALSENSE</span><span>·</span><span>WLED / GOVEE / WIZ LAN</span><span>·</span><span>NOLLIE</span><span>·</span><span>QMK / VIALRGB</span><span>·</span>
+            <span>ASUS AURA &amp; ROG</span><span>·</span><span>NVIDIA NVAPI (402+)</span><span>·</span><span>CORSAIR iCUE LINK &amp; BRAGI</span><span>·</span><span>RAZER CHROMA (191)</span><span>·</span><span>MSI MYSTIC LIGHT</span><span>·</span><span>PAWNIO DDR4/DDR5 (6 FAMILIES)</span><span>·</span><span>LOGITECH G HID++</span><span>·</span><span>GIGABYTE FUSION</span><span>·</span><span>LIAN LI</span><span>·</span><span>NZXT</span><span>·</span><span>WOOTING</span><span>·</span><span>STEELSERIES</span><span>·</span><span>HYPERX</span><span>·</span><span>SONY DUALSENSE</span><span>·</span><span>WLED / GOVEE / WIZ LAN</span><span>·</span><span>NOLLIE</span><span>·</span><span>QMK / VIALRGB</span><span>·</span>
           </div>
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:28px">
           <span class="meta-label" style="color:var(--snow-2)">ZERO ACCOUNTS · ZERO SUBSCRIPTIONS · 20-LINE JSON DEVICE PLUGINS</span>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-snow magnetic" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">Download LumenRGB v2.1.0</a>
+            <a class="btn btn-snow magnetic" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">Download LumenRGB v2.2.0</a>
             <a class="btn btn-outline-snow" href="https://rustyard.store/apps/lumenrgb/" target="_blank" rel="noopener">Rustyard</a>
             <a class="btn btn-outline-snow" href="https://github.com/HANDOFLORDD/lumenrgb" target="_blank" rel="noopener">★ Star</a>
           </div>
@@ -725,7 +725,7 @@
                 <a class="dl-row" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">
                   <div style="display:flex;align-items:center;gap:12px">
                     <img src="assets/lumen-logo.png" alt="" style="width:36px;height:36px;border-radius:9px" />
-                    <div><div style="font-family:var(--font-display);font-weight:600">LumenRGB</div><div class="mono" style="font-size:11px;color:var(--snow-muted)">v2.1.0 · 2.2 MB</div></div>
+                    <div><div style="font-family:var(--font-display);font-weight:600">LumenRGB</div><div class="mono" style="font-size:11px;color:var(--snow-muted)">v2.2.0 · 2.5 MB</div></div>
                   </div>
                   <span class="mono" style="color:#34d399">↓ EXE</span>
                 </a>

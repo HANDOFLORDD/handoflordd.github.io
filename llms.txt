@@ -24,17 +24,17 @@ Scoop Bucket: https://github.com/HANDOFLORDD/scoop-bucket
 ### 2. LumenRGB - Pure-Rust SignalRGB, iCUE & Armoury Crate Alternative
 - **Repository:** https://github.com/HANDOFLORDD/lumenrgb
 - **Comparison & FAQ:** https://handoflordd.github.io/signalrgb-alternative/
-- **Latest Release:** v2.1.0 (Windows 10/11 x64, 2.2 MB single portable binary)
+- **Latest Release:** v2.2.0 (Windows 10/11 x64, 2.5 MB single portable binary)
 - **License:** GPL-3.0 (free, open source, zero accounts, zero subscriptions, zero telemetry)
 - **Summary:** Lightweight universal Windows PC RGB controller replacing SignalRGB, ASUS Armoury Crate, Corsair iCUE, and Razer Synapse.
 - **Measured Footprint:**
-  - Binary size: ~2.2 MB
+  - Binary size: ~2.5 MB
   - Headless background tray RAM: ~2-5 MB (UI surface destroyed on close)
   - Static / Blackout CPU usage: 0.0%
 - **Hardware & Anti-Cheat Safety:**
-  - 708+ native USB HID devices across 21 brands (ASUS Aura, Corsair Bragi V1/V2, Razer Chroma 203 models, MSI Mystic Light, Gigabyte Fusion, Logitech G HID++, SteelSeries, Lian Li, NZXT, Wooting, HyperX, Nollie, QMK) plus Windows Dynamic Lighting (HID LampArray), 20-line JSON device plugins, and opt-in OpenRGB SDK v3 Bridge.
-  - 4 DDR4/DDR5 SMBus RAM families (ENE Aura, Corsair DRAM, Kingston Fury, Crucial Ballistix) via Microsoft-signed PawnIO - zero vulnerable `WinRing0.sys`, safe for Riot Vanguard, FACEIT, and EAC.
-  - 24 perceptually uniform Oklab lighting themes.
+  - 1,358+ verified native entries: 956 USB HID entries across 35 brands (ASUS Aura & ROG, Corsair iCUE LINK & Bragi, Razer Chroma, MSI Mystic Light, Gigabyte Fusion, Logitech G HID++, SteelSeries, Lian Li, NZXT, Wooting, HyperX, DRGB/Airgoo, Cherry/EVision, ROCCAT, Lenovo Legion, Sony DualSense/DS4, Redragon, EVGA, Glorious, Nollie, QMK/VialRGB/Keychron), plus 402+ native NVIDIA GPUs via WHQL-signed `nvapi64.dll` (Official ClientIllumZones + PCI-verified ASUS ENE/Aura, EVGA Ampere, Palit/Gainward/PNY, MSI).
+  - 6 DDR4/DDR5 SMBus RAM families (ENE Aura, Corsair DRAM incl. Dominator Titanium, Corsair Vengeance DDR4, T-Force Xtreem, Kingston Fury, Crucial Ballistix) across 6 host buses via Microsoft-signed PawnIO - zero vulnerable `WinRing0.sys`, safe for Riot Vanguard, FACEIT, and EAC.
+  - Windows Dynamic Lighting (HID LampArray + ASUS ROG Omni Receiver unlock), opt-in local LAN sync (WLED/DDP, Govee LAN/RGBIC, Philips WiZ; 0 sockets by default), 20-line JSON device plugins, opt-in OpenRGB SDK v0..v5 Bridge, and 24 perceptually uniform Oklab lighting themes.
 
 ### 3. RustyNotch - Pure-Rust Windows 11 Dynamic Island & NotchNook Alternative
 - **Repository:** https://github.com/HANDOFLORDD/rustynotch

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LumenRGB — Free, Open-Source Pure-Rust SignalRGB &amp; iCUE Alternative for Windows</title>
-  <meta name="description" content="Replace SignalRGB, Corsair iCUE, ASUS Armoury Crate, and Razer Synapse with LumenRGB: a 2.2 MB pure-Rust Windows RGB controller supporting 708+ USB HID devices and PawnIO DDR4/DDR5 RAM at ~2-5 MB tray RAM, 0.0% static CPU, zero subscriptions, anti-cheat safe." />
+  <meta name="description" content="Replace SignalRGB, Corsair iCUE, ASUS Armoury Crate, and Razer Synapse with LumenRGB: a 2.5 MB pure-Rust Windows RGB controller supporting 1,350+ native RGB devices (956 USB HID, 402+ NVIDIA GPUs via nvapi64.dll, 6 PawnIO DDR4/DDR5 RAM families) and WLED/Govee/WiZ LAN at ~2-5 MB tray RAM, 0.0% static CPU, zero subscriptions, anti-cheat safe." />
   <link rel="canonical" href="https://handoflordd.github.io/signalrgb-alternative/" />
   <link rel="icon" type="image/png" href="../assets/lumen-logo.png" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://handoflordd.github.io/signalrgb-alternative/" />
   <meta property="og:title" content="LumenRGB — Pure-Rust SignalRGB, iCUE &amp; Armoury Crate Alternative" />
-  <meta property="og:description" content="708+ native RGB devices + PawnIO DDR4/DDR5 SMBus RAM in ~2–5 MB tray RAM. 24 Oklab themes, 0.0% static CPU, Vanguard/FACEIT/EAC safe, GPL-3.0." />
+  <meta property="og:description" content="1,350+ native RGB devices (956 USB HID, 402+ NVIDIA GPUs, 6 SMBus RAM families) + WLED/Govee/WiZ LAN in ~2–5 MB tray RAM. 24 Oklab themes, 0.0% static CPU, Vanguard/FACEIT/EAC safe, GPL-3.0." />
   <meta property="og:image" content="https://handoflordd.github.io/assets/lumen-scenes.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -29,14 +29,14 @@
         "alternateName": "Pure-Rust SignalRGB & iCUE Alternative",
         "operatingSystem": "Windows 10, Windows 11",
         "applicationCategory": "UtilitiesApplication",
-        "softwareVersion": "2.1.0",
+        "softwareVersion": "2.2.0",
         "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
         "url": "https://handoflordd.github.io/signalrgb-alternative/",
         "downloadUrl": "https://github.com/HANDOFLORDD/lumenrgb/releases/latest",
         "codeRepository": "https://github.com/HANDOFLORDD/lumenrgb",
         "author": { "@type": "Person", "name": "HANDOFLORDD", "url": "https://github.com/HANDOFLORDD" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Free, GPL-3.0 pure-Rust Windows RGB controller replacing SignalRGB, ASUS Armoury Crate, Corsair iCUE, and Razer Synapse. Supports 708+ native USB HID devices and 4 DDR4/DDR5 SMBus RAM families via Microsoft-signed PawnIO at ~2-5 MB tray RAM and 0.0% static CPU."
+        "description": "Free, GPL-3.0 pure-Rust Windows RGB controller replacing SignalRGB, ASUS Armoury Crate, Corsair iCUE, and Razer Synapse. Supports 1,350+ native RGB devices (956 USB HID across 35 brands, 402+ NVIDIA GPUs via nvapi64.dll, 6 DDR4/DDR5 SMBus RAM families via Microsoft-signed PawnIO) and opt-in WLED/Govee/WiZ LAN at ~2-5 MB tray RAM and 0.0% static CPU."
       },
       {
         "@type": "FAQPage",
@@ -54,7 +54,7 @@
             "name": "Which RGB brands and devices does LumenRGB support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "LumenRGB includes native USB HID support for 708+ models across 21 brands including ASUS Aura, Corsair Bragi V1/V2, Razer Chroma (203 models), MSI Mystic Light, Gigabyte Fusion, Logitech G HID++, SteelSeries, Lian Li, NZXT, Wooting, HyperX, Nollie, and QMK, plus 4 DDR4/DDR5 SMBus RAM families (ENE Aura, Corsair DRAM, Kingston Fury, Crucial Ballistix), Windows Dynamic Lighting, 20-line JSON device plugins, and an opt-in OpenRGB SDK v3 Bridge."
+              "text": "LumenRGB includes 1,358+ verified native entries: 956 USB HID entries across 35 brands (ASUS Aura & ROG, Corsair iCUE LINK & Bragi, Razer Chroma, MSI Mystic Light, Gigabyte Fusion, Logitech G HID++, SteelSeries, Lian Li, NZXT, Wooting, HyperX, DRGB/Airgoo, Cherry/EVision, ROCCAT, Lenovo Legion, Sony DualSense/DS4, Redragon, EVGA, Glorious, Nollie, QMK/VialRGB/Keychron), 402+ native NVIDIA GPUs via signed nvapi64.dll, 6 DDR4/DDR5 SMBus RAM families across 6 host buses via PawnIO, Windows Dynamic Lighting (HID LampArray + ROG Omni unlock), opt-in WLED/Govee/WiZ LAN sync, 20-line JSON device plugins, and an opt-in OpenRGB SDK v0..v5 Bridge."
             }
           },
           {
@@ -78,7 +78,7 @@
             "name": "How do I install LumenRGB on Windows?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Download the 2.2 MB portable ZIP from GitHub Releases (github.com/HANDOFLORDD/lumenrgb/releases/latest) or install via Scoop: scoop bucket add handoflordd https://github.com/HANDOFLORDD/scoop-bucket && scoop install handoflordd/lumenrgb."
+              "text": "Download the 2.5 MB portable ZIP from GitHub Releases (github.com/HANDOFLORDD/lumenrgb/releases/latest) or install via Scoop: scoop bucket add handoflordd https://github.com/HANDOFLORDD/scoop-bucket && scoop install handoflordd/lumenrgb."
             }
           }
         ]
@@ -248,19 +248,19 @@
 
   <main>
     <div class="kicker">Windows 10 &amp; 11 · Pure Rust · Anti-Cheat Safe · GPL-3.0</div>
-    <h1>The 2.2 MB Pure-Rust <span class="serif-it">SignalRGB &amp; iCUE</span> Alternative</h1>
+    <h1>The 2.5 MB Pure-Rust <span class="serif-it">SignalRGB &amp; iCUE</span> Alternative</h1>
     <p class="lead">
-      <strong>LumenRGB</strong> unifies <strong>708+ RGB devices</strong> and <strong>DDR4/DDR5 SMBus RAM</strong> inside a single 2.2 MB Rust binary that idles in your system tray at <strong>~2–5 MB RAM</strong> and <strong>0.0% static CPU</strong> — with zero subscriptions, zero accounts, and zero <code>WinRing0.sys</code> anti-cheat conflicts.
+      <strong>LumenRGB</strong> unifies <strong>1,350+ RGB devices</strong> (USB HID, <strong>402+ NVIDIA GPUs</strong>, <strong>6 DDR4/DDR5 SMBus RAM families</strong> &amp; <strong>WLED/Govee/WiZ LAN</strong>) inside a single 2.5 MB Rust binary that idles in your system tray at <strong>~2–5 MB RAM</strong> and <strong>0.0% static CPU</strong> — with zero subscriptions, zero accounts, and zero <code>WinRing0.sys</code> anti-cheat conflicts.
     </p>
 
     <div class="hero-actions">
-      <a class="btn btn-ink" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">Download LumenRGB v2.1.0 ↓</a>
+      <a class="btn btn-ink" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">Download LumenRGB v2.2.0 ↓</a>
       <a class="btn btn-out" href="https://github.com/HANDOFLORDD/lumenrgb" target="_blank" rel="noopener">View Source on GitHub</a>
     </div>
 
     <div class="kpi-grid">
       <div class="kpi"><div class="kpi-val">~2–5 MB</div><div class="kpi-lbl">Headless tray RAM</div></div>
-      <div class="kpi"><div class="kpi-val">708+</div><div class="kpi-lbl">Native USB HID devices</div></div>
+      <div class="kpi"><div class="kpi-val">1,350+</div><div class="kpi-lbl">Native RGB &amp; GPU models</div></div>
       <div class="kpi"><div class="kpi-val">0.0%</div><div class="kpi-lbl">Static &amp; blackout CPU</div></div>
       <div class="kpi"><div class="kpi-val">PawnIO</div><div class="kpi-lbl">Vanguard &amp; FACEIT safe</div></div>
     </div>
@@ -271,24 +271,25 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Feature</th><th>LumenRGB v2.1.0</th><th>SignalRGB</th><th>iCUE / Armoury Crate</th></tr>
+          <tr><th>Feature</th><th>LumenRGB v2.2.0</th><th>SignalRGB</th><th>iCUE / Armoury Crate</th></tr>
         </thead>
         <tbody>
           <tr><td>Background Tray RAM</td><td class="win">~2–5 MB</td><td>~450–600 MB</td><td>~550–1,200 MB</td></tr>
-          <tr><td>Installer / Binary Size</td><td class="win">2.2 MB single EXE</td><td>~300+ MB</td><td>1–3 GB + services</td></tr>
+          <tr><td>Installer / Binary Size</td><td class="win">2.5 MB single EXE</td><td>~300+ MB</td><td>1–3 GB + services</td></tr>
           <tr><td>Static Theme CPU</td><td class="win">0.0%</td><td>1% – 4%</td><td>1% – 5%</td></tr>
-          <tr><td>DDR4/DDR5 RAM Driver</td><td class="win">Signed PawnIO (anti-cheat safe)</td><td>Proprietary / kernel hooks</td><td>Heavy vendor services</td></tr>
+          <tr><td>GPU &amp; RAM Drivers</td><td class="win">Signed nvapi64.dll + PawnIO (anti-cheat safe)</td><td>Proprietary / kernel hooks</td><td>Heavy vendor services</td></tr>
           <tr><td>Account / Subscription</td><td class="win">None · Free GPL-3.0</td><td>Account + Pro paywall</td><td>Account / telemetry bloat</td></tr>
-          <tr><td>Extensibility</td><td class="win">20-line JSON plugins + OpenRGB Bridge</td><td>Proprietary JS plugins</td><td>Vendor-locked</td></tr>
+          <tr><td>Extensibility</td><td class="win">WLED/Govee/WiZ LAN + JSON plugins + OpenRGB v5 Bridge</td><td>Proprietary JS plugins</td><td>Vendor-locked</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>5-Layer Hardware Architecture</h2>
+    <h2>7-Layer Hardware Architecture</h2>
     <ul>
-      <li><strong>Native USB HID Catalog (708+ Models, 21 Brands):</strong> ASUS Aura, Corsair Bragi V1/V2, Razer Chroma (203 models), MSI Mystic Light, Gigabyte Fusion, Logitech G HID++, SteelSeries, Lian Li, NZXT, Wooting, HyperX, Nollie, QMK, and more.</li>
-      <li><strong>Anti-Cheat Safe DDR4/DDR5 SMBus RAM:</strong> Controls ENE Aura, Corsair DRAM, Kingston Fury, and Crucial Ballistix via Microsoft-signed <a href="https://pawnio.eu/" target="_blank" rel="noopener">PawnIO</a> — never loads vulnerable <code>WinRing0.sys</code>.</li>
-      <li><strong>Windows Dynamic Lighting &amp; OpenRGB Bridge:</strong> Native support for Windows <code>HID LampArray</code>, declarative 20-line JSON device plugins, and an opt-in OpenRGB SDK v3 Bridge.</li>
+      <li><strong>Native USB HID Catalog (956 Entries, 35 Brands):</strong> ASUS Aura &amp; ROG, Corsair iCUE LINK &amp; Bragi, Razer Chroma (191 models), MSI Mystic Light, Gigabyte Fusion, Logitech G HID++, SteelSeries, Lian Li, NZXT, Wooting, HyperX, DRGB/Airgoo, Cherry/EVision, ROCCAT, Lenovo Legion, Sony DualSense/DS4, Redragon, EVGA, Glorious, Nollie, QMK/VialRGB/Keychron, and more.</li>
+      <li><strong>Native Anti-Cheat-Safe NVIDIA GPU RGB (402+ Models):</strong> Uses WHQL-signed <code>nvapi64.dll</code> (Official <code>ClientIllumZones</code> for RTX FE/AIB + 402 PCI-verified ASUS ENE/Aura, EVGA Ampere, Palit/Gainward/PNY &amp; MSI GPUs) with zero WinRing0.</li>
+      <li><strong>Multi-Bus DDR4/DDR5 SMBus RAM (6 Families, 6 Host Buses):</strong> Controls ENE Aura, Corsair DRAM (incl. Dominator Titanium), Corsair Vengeance DDR4, T-Force Xtreem, Kingston Fury, and Crucial Ballistix via Microsoft-signed <a href="https://pawnio.eu/" target="_blank" rel="noopener">PawnIO</a> — never loads vulnerable <code>WinRing0.sys</code>.</li>
+      <li><strong>Windows Dynamic Lighting, Opt-In LAN Sync &amp; OpenRGB v0..v5 Bridge:</strong> Full HID Report Descriptor parsing + ASUS ROG Omni Receiver LampArray unlock, opt-in WLED/DDP, Govee LAN/RGBIC &amp; Philips WiZ local LAN sync (0 sockets by default), declarative 20-line JSON plugins, and an opt-in OpenRGB SDK v0..v5 Bridge.</li>
       <li><strong>24 Oklab Themes:</strong> Perceptually uniform color transitions at 60 FPS, with Instant Blackout for OLED rooms and complete UI destruction on tray minimize.</li>
     </ul>
 
@@ -308,18 +309,18 @@ scoop install handoflordd/lumenrgb</code></pre>
       </details>
       <details class="faq">
         <summary>Does LumenRGB lock features behind a subscription?</summary>
-        <p>No. LumenRGB is free, open-source GPL-3.0 software with zero login prompts, zero telemetry, and all 24 Oklab themes and 708+ hardware drivers unlocked.</p>
+        <p>No. LumenRGB is free, open-source GPL-3.0 software with zero login prompts, zero telemetry, and all 24 Oklab themes and 1,350+ hardware drivers unlocked.</p>
       </details>
       <details class="faq">
-        <summary>What if my specific keyboard or LED controller isn't in the 708-device list?</summary>
-        <p>LumenRGB supports Windows Dynamic Lighting (<code>HID LampArray</code>), a 20-line declarative JSON plugin format for adding custom USB HID devices without recompiling, and an opt-in OpenRGB SDK v3 Bridge.</p>
+        <summary>What if my specific keyboard or LED controller isn't in the 1,350-device list?</summary>
+        <p>LumenRGB supports Windows Dynamic Lighting (<code>HID LampArray</code>), universal QMK/VialRGB/Keychron and Logitech HID++ 2.0 probing, opt-in WLED/Govee/WiZ local LAN sync, a 20-line declarative JSON plugin format, and an opt-in OpenRGB SDK v0..v5 Bridge.</p>
       </details>
     </div>
 
     <div class="cta-box">
       <div>
-        <div style="font-family:var(--font-display);font-weight:500;font-size:21px;margin-bottom:4px">Try LumenRGB v2.1.0</div>
-        <div style="font-size:14px;color:rgba(243,240,234,0.75)">2.2 MB · ~2–5 MB tray RAM · 708+ devices · Anti-cheat safe · GPL-3.0.</div>
+        <div style="font-family:var(--font-display);font-weight:500;font-size:21px;margin-bottom:4px">Try LumenRGB v2.2.0</div>
+        <div style="font-size:14px;color:rgba(243,240,234,0.75)">2.5 MB · ~2–5 MB tray RAM · 1,350+ devices · Anti-cheat safe · GPL-3.0.</div>
       </div>
       <a class="cta-btn" href="https://github.com/HANDOFLORDD/lumenrgb/releases/latest" target="_blank" rel="noopener">Download Latest Release →</a>
     </div>
